@@ -10,11 +10,27 @@
 
   <!-- تنسيقات الفهرس -->
   <link rel="stylesheet" href="css/main.css">
+  <style>
+    .uni-courses{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:1rem 0 .9rem;padding:.75rem 0;border-block:1px solid #26334b;font-size:.93rem}
+    .uni-courses strong{color:#cbd5e1;font-size:.88rem}
+    .uni-courses a{--t:#5eead4;display:inline-flex;align-items:center;gap:.55rem;color:#f3f9ff;border-radius:.55rem;padding:.42rem .66rem;background:#122438;border:1px solid #264452}
+    .uni-courses a:last-child{--t:#c4b5fd;background:#211e39;border-color:#3a385b}
+    .uni-courses bdi{direction:ltr;font:600 .84em ui-monospace,monospace;color:var(--t)}
+    .uni-courses a:is(:hover,:focus-visible){border-color:var(--t);text-decoration:none}
+    @media(max-width:620px){.uni-courses a{width:100%}.filters input[type="search"]{min-width:0;width:100%}}
+  </style>
 </head>
 <body>
   <header class="wrap">
     <h1>مختبر تطبيقات الرياضيات – الصف الخامس إلى التاسع</h1>
     <p class="sub">تطبيقات قصيرة تفاعلية لشرح المفاهيم بصريًا وبأسلوب ممتع.</p>
+
+
+    <nav class="uni-courses" aria-label="مساقات كلية سخنين">
+      <strong>مساقات كلية سخنين</strong>
+      <a href="calculus-58104-51.html"><bdi>58104-51</bdi>التفاضل والتكامل ١</a>
+      <a href="differential-equations-58401-1.html"><bdi>58401-1</bdi>المعادلات التفاضلية</a>
+    </nav>
 
     <div class="filters">
       <label>الصف:
