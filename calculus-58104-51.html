@@ -262,9 +262,13 @@ function ruleCard(k){let r=rs[k];return '<article class="box card"><div class="s
 function fileCard(f){return '<article class="box card"><div class="spread"><span class="badge">'+ico('file',16)+f.cat+'</span>'+mark('f-'+f.id)+'</div>'+act('file:'+f.id,'<h3 dir="auto">'+f.title+'</h3><p dir="auto">'+esc(f.desc)+'</p>','plain fill')+'<div class="actions mini">'+fileLinks(f)+'</div></article>'}
 const fileLinks=f=>f.links.map(([t,u])=>{
  if(['m1','m2'].includes(f.id)&&t==='المصدر الخاص') t='الرابطان الأصليان';
- if(u.endsWith('.html?raw=true')&&['m1','m2'].includes(f.id)) t='تنزيل المذكرة التفاعلية';
+ if(f.id==='m1'&&u.endsWith('.html?raw=true')) t='تنزيل المذكرة التفاعلية';
+ if(f.id==='m2'&&u.endsWith('.html?raw=true')){
+  // GitHub serves a raw HTML link as plain text. Use the signed-in file viewer's download action.
+  return link(u.split('?')[0],'المذكرة التفاعلية · تنزيل من GitHub','chip');
+ }
  return link(u,t,'chip')
-}).join('');
+ }).join('')+(f.id==='m2'&&f.links[1][1].startsWith('https:')?'<p class="intro" style="flex-basis:100%">للتفاعل مع المذكرة، اختر زر التنزيل <bdi dir="ltr">Download raw file</bdi> أعلى الملف في GitHub، ثم افتح <bdi dir="ltr">notes-2.html</bdi> في المتصفح. تجد النسختين الأصليتين في فهرس المساق الخاص.</p>':'');
 function qLabel(q){if(q.ref==='m2')return 'اللقاء الثاني · '+q.kind+' '+ar(q.sequence);if(q.sequence)return 'الاشتقاق بالتعريف · '+q.kind+' '+ar(q.sequence);return (q.num?(q.id.startsWith('method')?'تدريب ':'سؤال ')+bdi(q.num)+' · ':'')+rs[q.rules[0]].name}
 function qCard(q){return '<article class="box card qcard"><div class="spread"><span class="badge '+(q.kind==='واجب'?'warm':'')+'">'+q.kind+'</span><div class="actions">'+(state.done.includes(q.id)?'<span class="done">'+ico('check',16)+' تمّ</span>':'')+mark('q-'+q.id)+'</div></div>'+act('q:'+q.id,'<h3>'+qLabel(q)+'</h3>'+form(q.eq),'plain fill')+'<div class="cardfoot"><small>'+srcText(q.src)+'</small>'+act('q:'+q.id,'فتح السؤال','more')+'</div></article>'}
 function srcText(t){return esc(t).replace(/\d\d:\d\d:\d\d/g,v=>bdi(v))}
@@ -380,7 +384,7 @@ function show(t,k){
  v+=l.parts.map(p=>'<div class="record"><div><strong>'+(p.label||'تسجيل اللقاء')+'</strong><div class="meta">'+ico('clock',15)+bdi(p.duration)+'<i></i>مودل '+bdi(p.stream)+'</div></div>'+link(p.url,'تشغيل التسجيل','btn primary','play')+'</div>').join('');
  if(l.zoom||D.zoom)v+=link(l.zoom||D.zoom,'صفحة زوم في مودل','more','link');
  const memo=k==='c0'||k==='c1',remote=memo&&F(l.files[0]).links[1][1].startsWith('https:');
- const help=remote?'<p class="intro">افتح ملف HTML بعد تنزيله '+(k==='c1'?'لتجربة التمارين وإظهار الحلول.':'لتجربة الرسم وحلّ التمارين.')+' تجد الرابطين الأصليين في فهرس المساق الخاص.</p>':'';
+ const help=remote&&k==='c0'?'<p class="intro">افتح ملف HTML بعد تنزيله لتجربة الرسم وحلّ التمارين. تجد الرابطين الأصليين في فهرس المساق الخاص.</p>':'';
  v+=block(memo?'ملفات المحاضرة':'ملفات اللقاء',fileRows(l.files)+help);
  if(k!=='c1')v+=block('الواجب',explain(l.hw));
  v+=alertNote(l.note);
