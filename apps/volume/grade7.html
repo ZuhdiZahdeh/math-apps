@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163e34">
+<meta name="description" content="ورقة تفاعلية للصف السابع. ارفع طبقة، وأكمل بناءً من مكعّبات الوحدة، وقارن سعة علبتين، ثم فسّر حسابك في بطاقة الخروج.">
+<title>الحجوم للصف السابع | مختبر تطبيقات الرياضيات</title>
+<style>
+@media screen {
+
+:root{color-scheme:light;--ink:#173e33;--deep:#163e34;--muted:#4f665b;--paper:#f7f7f0;--edge:#cdd9cc;--amber:#eec579;--font:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--font)}
+a{color:inherit}button,input,textarea,select{font:inherit}button,a,input,textarea,select{touch-action:manipulation}
+button{cursor:pointer}:focus-visible{outline:3px solid #947020;outline-offset:3px}
+.wrap{max-width:1170px;margin-inline:auto;padding-inline:32px}
+.mast{border-bottom:1px solid var(--edge);background:#fff}
+.bar,.sitefoot .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bar{min-height:68px}.brand{font-weight:750;display:flex;align-items:center;gap:10px;text-decoration:none}.mark{display:grid;place-items:center;background:var(--ink);color:#f4d18a;border-radius:8px;font:bold 24px Georgia;height:34px;width:34px}
+.teacher-link,.textbtn{color:#365e4e;font-weight:650;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:26px;background:#eaf0e5;border:1px solid #cdd9c9;border-radius:18px;overflow:hidden;margin:28px 0 34px;position:relative;padding:30px 44px}
+.over{font-size:.83rem;font-weight:700;color:#446b59}.over span{margin-inline:6px;color:#739080}
+.hero h1{font-size:clamp(56px,7.3vw,98px);line-height:1.35;letter-spacing:-.035em;margin:2px 0 0}.hero p{margin:0;font-size:clamp(18px,2.1vw,27px);font-weight:600}
+.hero-actions,.checkbar,.legend,.pager{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-actions{margin-top:22px}.solid,.download{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;border-radius:8px;font-size:.94rem;font-weight:700;min-height:44px;padding:7px 17px}
+.solid{color:white;background:var(--ink);border:1px solid var(--ink)}.solid:hover{background:#275b49}.solid b{font:24px/1 sans-serif}
+.download{border:1px solid #a9bdab;background:rgba(255,255,255,.55)}.download:hover{background:#fff}.download small{font:bold .73rem Arial;color:#395b49}
+.diagram{display:grid;place-items:center;align-self:stretch;background-image:radial-gradient(#b7cbb8 1px,transparent 1px);background-size:16px 16px;border-radius:16px}.diagram svg{width:min(84%,250px);height:242px;filter:drop-shadow(0 8px 6px #26403318)}
+.course{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.stage-nav{padding:14px 0;position:sticky;top:12px}.stage-nav h2{font-size:1.05rem;margin:0 10px 12px}.stage-list{display:grid;gap:6px}
+.stage-link{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:650;border-radius:9px;padding:9px 11px;color:#4e6456;border:1px solid transparent}
+.stage-link span{display:grid;place-items:center;width:30px;height:30px;border:1px solid #b7cab9;border-radius:50%;font-size:.92rem;line-height:1}
+.stage-link:hover{background:#e6ede1}.stage-link[aria-current="step"]{color:#fff;background:var(--deep)}.stage-link[aria-current="step"] span{background:#f5d492;color:var(--ink);border-color:#f5d492}
+.sheet,.teacher{background:white;border:1px solid var(--edge);border-radius:15px}.sheet{padding:26px 32px;margin:0 0 15px;scroll-margin-top:12px}
+.sheet-head{border-bottom:1px solid var(--edge);padding-bottom:15px;margin-bottom:18px}.sheet-head h2{font-size:clamp(25px,3vw,39px);line-height:1.5;margin:4px 0}.sheet-head p{margin:0;color:var(--muted)}.sheet h3,.teacher h3{font-size:1.1rem;margin:0 0 9px}
+.task+.task{border-top:1px dashed var(--edge);padding-top:18px;margin-top:20px}.task p,.introline{margin:6px 0 12px}
+.figs{display:flex;align-items:stretch;gap:10px;margin:12px 0 16px}.figs figure{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:0;min-height:132px;background:#f5f7f1;border-radius:10px;padding:14px 6px}
+.figs svg{display:block;width:100%;min-width:0;height:clamp(124px,14vw,154px)}figcaption{font-size:.86rem;color:#425c4d;font-weight:650}
+.fields,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field,.explain{display:flex;flex-direction:column;gap:5px}.field>span,.explain>span{font-weight:600}.field>span{font-size:.9rem}
+.field input,.field select,.method,textarea{background:#fdfefb;color:var(--ink);width:100%;min-width:0;padding:6px 10px;border:1px solid #a8bdae;border-radius:6px;min-height:39px;line-height:1.6}
+select{cursor:pointer}.field input{font-variant-numeric:tabular-nums}.explain{margin-top:13px}.explain>span{font-size:.95rem}textarea{resize:vertical}.printonly,.print-opts{display:none}
+.compare{align-items:start}.specimen{border:1px solid var(--edge);padding:11px;border-radius:8px}.specimen>svg{display:block;margin:8px auto;width:100%;height:clamp(154px,18vw,184px)}.specimen>.field{margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid #c6d3c6;padding:6px;text-align:center}thead th{background:#edf3eb}tbody th{font-weight:600}.cell span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cell input,.method{padding:2px 3px;text-align:center;min-height:32px}
+.legend span{font-weight:700;font-size:.9rem;color:#246487}.legend span:nth-child(2){color:#a14233}.legend span:nth-child(3){color:#2e3732}.orient{table-layout:fixed}
+.checkbar{padding-top:19px}.textbtn{border:0;background:none;text-decoration:underline}.hint,.feedback:not(:empty){margin:12px 0 0;background:#faf1d9;padding:8px 12px;border-radius:7px}.feedback:empty{margin:0}.feedback.ok{background:#e9f5ec}input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#af4d31;background:#fff6f1}
+.pager{justify-content:space-between;margin:2px 0 16px}.pager a{font-weight:650;text-underline-offset:4px}.pager #next{margin-inline-start:auto}
+.teacher{margin:22px 0 42px}.teacher summary{font-weight:750;padding:16px 20px;cursor:pointer}.teacherbody{padding:0 22px 20px}.teacherbody th,.teacherbody td{text-align:start;vertical-align:top}.teacherbody th:first-child{min-width:84px}.teacherbody ol{padding-inline-start:1.5rem}
+.sitefoot{border-top:1px solid var(--edge);padding:20px 0;color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:850px){.course{grid-template-columns:1fr;gap:12px}.stage-nav{position:static;padding:0}.stage-list{display:flex;flex-wrap:wrap}.stage-link{border-color:var(--edge);padding:6px 9px}.stage-nav h2{margin-inline:0}.stage-link span{width:24px;height:24px}.hero{padding:24px;grid-template-columns:1.15fr .85fr}.diagram svg{height:210px}}
+@media(max-width:600px){body{font-size:15px}.wrap{padding-inline:14px}.bar{min-height:56px;gap:8px}.brand{font-size:.92rem}.teacher-link{font-size:.83rem}.hero{grid-template-columns:minmax(0,1fr) 82px;padding:20px 14px;gap:4px;margin:16px 0 22px}.hero h1{font-size:52px}.hero p{font-size:16px}.hero-actions{gap:7px;margin-top:14px}.diagram svg{height:135px;width:100%}.hero-actions a{font-size:.79rem;padding:6px 9px;min-height:38px}.hero-actions b{display:none}.stage-list{gap:4px}.stage-link{gap:6px;font-size:.79rem}.sheet{padding:17px 12px}.sheet-head h2{font-size:26px}.figs{gap:5px}.figs figure{min-height:100px;padding:8px 3px}.figs svg{height:clamp(80px,23vw,126px)}.figs.pair svg{height:clamp(102px,28vw,140px)}.fields{gap:8px}.compare{grid-template-columns:1fr}.specimen>svg{height:148px}.orient{font-size:.75rem}.orient th,.orient td{padding:4px 2px}.teacherbody{padding:0 10px 12px}.teacherbody table{font-size:.76rem}.sitefoot .wrap{flex-wrap:wrap;gap:2px 16px}}
+@media screen and (max-width:480px){
+ .figs:not(.pair){display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .figs:not(.pair) figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,.56fr);gap:10px;align-items:center;padding:8px 12px;min-height:0}
+ .figs:not(.pair) svg{height:clamp(100px,31vw,137px)}
+ .figs:not(.pair) figcaption{text-align:center}
+}
+/* The Grade 7 worksheet shares the volume lab's navigation and palette. */
+.hero{margin:22px 0 26px;padding:22px 38px}
+.hero h1{font-size:clamp(52px,6.4vw,78px);line-height:1.3}
+.hero p{font-size:clamp(18px,2.1vw,25px)}
+.hero-actions{margin-top:16px}
+.diagram svg{width:min(92%,330px);height:212px}
+.course{grid-template-columns:240px minmax(0,1fr)}
+.sheet-col,.experiment>*{min-width:0}
+.sheet-head h2{font-size:clamp(25px,2.65vw,34px)}
+.sheet-head p{font-size:1.04em}
+.sheet h2:focus{outline:0}
+.progress{margin:18px 10px 2px;color:var(--muted);font-size:.84rem}
+progress{display:block;width:100%;height:8px;accent-color:#207e64;margin:7px 0}
+.stage-link.done:not([aria-current]) span{background:#d6ebdc;color:#155b43;border-color:#82b498}
+.stage-link.done:after{content:"✓";font-size:1rem;margin-inline-start:auto}
+.sheet{padding:22px 28px 26px;scroll-margin-top:8px}
+.experiment{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:center}
+figure{margin:0;background:#f2f6ee;border-radius:12px;padding:16px 12px;display:grid;justify-items:center;align-content:center;gap:10px;min-width:0;text-align:center}
+.drawing{width:100%;display:grid;place-items:center;min-width:0}
+.drawing svg{display:block;height:220px;width:100%;filter:drop-shadow(0 4px 3px #163e3410)}
+.tools,.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tools{min-height:36px}
+.minor{border:1px solid #94ad9d;color:#1b5142;background:#fff;padding:5px 12px;min-height:39px;border-radius:7px;font-weight:600;font-size:.91em}
+.minor:hover:enabled{background:#e1ece5}
+button:disabled,input:disabled{opacity:.6;cursor:default}
+.sheet .field span,.sheet .explain span{font-size:1rem}
+.field+.field,.fields+.field{margin-top:12px}
+.fields>.field{margin-top:0}
+input,textarea,select{font-size:16px}
+input[inputmode]{font-weight:600}
+textarea{resize:vertical;min-height:70px}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#a5462c;background:#fff4f0}
+.field input,.field select,.juice input,textarea{border-color:#95b29e}
+input::placeholder,textarea::placeholder{color:#647a6b;font-weight:400}
+.lock{margin-top:15px}
+.caption,.save-block p{color:var(--muted);font-size:.88rem;margin:8px 0 0}
+#buildNote{min-height:3.6em}
+#exit .drawing svg{height:174px}
+#q5 .drawing svg{height:254px}
+.subtask{border-top:1px dashed var(--edge);margin:20px 0 0;padding-top:16px}
+.subtask p{margin:0 0 10px}
+.checkbar{gap:18px}
+.feedback:not(:empty),.hint:not([hidden]){padding:12px 15px;font-size:.96em}
+.feedback.ok{border-inline-start:3px solid #2f8061}
+.replay{border-inline-start:3px solid #d9a74f;background:#fcf6e7;padding:10px 14px;margin:15px 0 5px;overflow-wrap:anywhere}
+.replay p{margin:3px 0;white-space:pre-wrap}
+summary{cursor:pointer;font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.choice{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.choice .field{flex:1 1 220px}
+.juice{table-layout:fixed;margin:16px 0 20px;font-size:1rem}
+.juice th:first-child{width:15%}
+.juice th:last-child{width:27%}
+.juice thead th{background:var(--deep);color:white}
+.juice caption{text-align:start;font-size:.93em;font-weight:600;padding-bottom:6px}
+.juice input{width:100%;text-align:center;background:#fafdf7;color:var(--ink);border:1px solid #9eb3a2;border-radius:6px;min-height:42px;padding:4px;min-width:0}
+.juice input[aria-invalid=true]{border-color:#a5462c;background:#fff2ed}
+.pager{padding:0 8px;gap:10px}
+.pager a{font-size:.94em}
+.save-block{border-top:1px solid var(--edge);padding:20px 0 4px}
+.save-block h2{font-size:1.16rem;margin:0}
+.save-block .actions{justify-content:flex-start;margin-top:13px;gap:14px}
+.teacherbody td:nth-child(2){white-space:nowrap}
+.teacherbody th:first-child{min-width:0}
+.teacherbody th{white-space:nowrap}
+@media(max-width:940px){
+.course{grid-template-columns:1fr;gap:14px}
+.stage-nav{position:static;padding:0}
+.stage-list{display:flex;flex-wrap:wrap;gap:6px}
+.stage-link{border-color:var(--edge);padding:6px 9px;gap:7px;font-size:.88rem}
+.stage-link span{width:26px;height:26px}
+.progress{display:flex;align-items:center;gap:12px;margin-top:12px}
+.progress progress{flex:1;max-width:205px}
+.stage-nav h2{display:none}
+}
+@media(max-width:680px){
+.wrap{padding-inline:14px}
+.hero{grid-template-columns:1fr 95px;padding:14px 15px;gap:6px;margin:14px 0}
+.hero h1{font-size:48px}
+.hero p{font-size:17px}
+.hero .over{font-size:.75rem}
+.hero-actions{gap:6px;margin-top:9px;grid-column:1/-1}
+.hero-actions .solid,.hero-actions .download{font-size:.83rem;padding:5px 9px;min-height:40px}
+.hero-actions .solid b{display:none}
+.hero>div:first-child{display:contents}
+.hero .diagram{grid-column:2;grid-row:1/4;align-self:center}
+.diagram svg{height:112px;width:100%}
+.hero p,.hero h1,.hero .over{grid-column:1;margin:0}
+.experiment{grid-template-columns:minmax(0,1fr);gap:15px}
+.sheet{padding:14px 14px 19px}
+.sheet-head{padding-bottom:10px;margin-bottom:14px}
+.sheet-head h2{font-size:24px}
+.stage-link{font-size:.78rem;gap:4px;padding:5px 7px}
+.stage-link span{width:21px;height:21px;font-size:.8rem}
+.stage-link.done:after{display:none}
+.drawing svg{height:164px}
+#q5 .drawing svg{height:204px}
+#exit .drawing svg{height:124px}
+figure{padding:12px 8px;gap:8px}
+.pair{gap:6px}
+.pair svg{height:120px}
+.pair figcaption{font-size:.8rem}
+.juice{font-size:.85rem}
+.juice th,.juice td{padding:5px 1px}
+.juice th:last-child{width:25%}
+.teacherbody td,.teacherbody th{padding:4px 3px}
+.actions{justify-content:start}
+.sitefoot .wrap{flex-wrap:wrap}
+}
+@media(max-width:365px){
+.stage-link{padding:4px;font-size:.73rem}
+.hero{grid-template-columns:1fr 76px}
+.hero .over{font-size:.68rem}
+.hero p{font-size:15px}
+.juice{font-size:.78rem}
+.brand{font-size:.82rem}
+.teacher-link{font-size:.78rem}
+}
+
+}
+</style>
+<style media="print">
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;direction:rtl;color:#172f44;font-family:Arial,sans-serif;font-size:18px;line-height:1.43;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.student{width:210mm;padding:9mm 12.5mm 8mm;}
+header,.headrow,.flex,.endrow,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:16px;font-weight:700;color:#146760;border-bottom:3px solid #186d68;padding-bottom:5px}
+h1,h2,p{margin:0}
+h1{font-size:32px;line-height:1.35;color:#103954}
+.headrow{padding-top:9px}
+.info{font-size:17px;display:flex;align-items:center;gap:7px}
+.blank{display:inline-block;height:1em;border-bottom:1px dotted #435f72;vertical-align:baseline;min-width:28px}
+.subtitle{color:#375665;font-size:17px;padding:3px 0 8px}
+.stage{border-top:1px solid #afc5ca;display:grid;grid-template-columns:auto 158px;gap:14px;align-items:center;padding:10px 0}
+h2{font-size:21px;font-weight:bold;line-height:1.5;color:#115f5e}
+.hint{color:#496473;font-size:15px;font-weight:normal}
+.stage p{margin:3px 0}
+.graphic{display:flex;justify-content:center;align-items:center}
+.graphic svg{width:150px;max-height:132px}
+.first svg{height:138px;max-height:138px}
+.ansline{display:flex;align-items:flex-end;gap:8px;min-height:29px}
+.ansline:after{content:"";display:block;flex:1;border-bottom:1px dotted #57717e;margin-bottom:5px}
+.stage.wide{display:block}
+.capacity{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:4px 0}
+.capacity>div{flex:1}
+table{border-collapse:collapse;width:100%;color:#162f43}
+th,td{border-bottom:1px solid #b4cbd2;padding:5px;text-align:center}
+th{background:#e4f3f2;font-size:16px;color:#11514e}
+.capacity table{width:318px;font-size:18px}
+.capacity td{padding:3px}
+.exit{background:#eff7f6;border-top:3px solid #176966;padding:9px 16px 15px;margin-top:4px}
+.exit p{margin:4px 0}
+.exit .ansline{min-height:30px}
+.notation,.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.unit{white-space:nowrap}
+footer{padding-top:9px;color:#486475;font-size:14px}
+#app{display:none!important}
+body:not(.filled) #paper,body.filled #responses{display:block!important}
+#responses{padding:10mm 13mm;width:210mm;max-width:100%;font-size:15px;line-height:1.4;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#responses h1{font-size:23px;margin:0 0 2mm}
+#responses h2{font-size:18px;margin:4px 0;color:#0a564b}
+#responses p{margin:3px 0;overflow-wrap:anywhere;white-space:pre-line}
+#responses section{break-inside:avoid;border-top:1px solid #b5ccc7;padding:4px 0 6px}
+#responses header{margin-bottom:3mm}
+#responses section b{color:#143d38;margin-inline-end:10px}
+#responses section span{unicode-bidi:isolate}
+#responses.extended section{padding-top:7px;padding-bottom:11px}
+#responses.extended section:nth-of-type(4){break-before:page}
+#paper .graphic svg{height:114px}
+#paper .first .graphic svg{height:128px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<header class="mast"><div class="wrap bar"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">∑</span>مختبر تطبيقات الرياضيات</a><a class="teacher-link" href="index.html">أوراق الحجوم</a></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="heading">
+<div>
+<div class="over">الهندسة والقياس <span>/</span> الصف السابع الأساسي</div>
+<h1 id="heading">الحجوم</h1>
+<p>كيف أعدّ المكعّبات المخفيّة؟</p>
+<div class="hero-actions"><a class="solid" id="begin" href="#q1">أبدأ بالسؤال الأوّل <b aria-hidden="true">←</b></a><button class="download" id="blankPrint">طباعة ورقة فارغة</button></div>
+</div>
+<div class="diagram" data-model="hero"></div>
+</section>
+<noscript>فعّل جافاسكربت في المتصفّح لعرض الرسوم وحلّ الأسئلة.</noscript>
+<div class="course">
+<nav class="stage-nav" aria-label="أسئلة ورقة الطالب">
+<h2>مسار الورقة</h2>
+<div class="stage-list">
+<a class="stage-link" href="#q1"><span>١</span>توقّعي الأوّل</a>
+<a class="stage-link" href="#q2"><span>٢</span>المكعّبات المخفيّة</a>
+<a class="stage-link" href="#q3"><span>٣</span>الطبقة الثالثة</a>
+<a class="stage-link" href="#compare"><span>⇄</span>مقارنة شفهيّة</a>
+<a class="stage-link" href="#q4"><span>٤</span>سعة العلبتين</a>
+<a class="stage-link" href="#q5"><span>٥</span>أراجع توقّعي</a>
+<a class="stage-link" href="#exit"><span>✓</span>بطاقة الخروج</a>
+</div>
+<div class="progress"><label for="answered" id="counter">تقدّمي</label><progress id="answered" max="6" value="0"></progress></div>
+</nav>
+<div class="sheet-col">
+<article class="sheet" id="q1">
+<header class="sheet-head"><div class="over">السؤال ١ <span>/</span> الشرائح ١ إلى ٤</div><h2>أتوقّع ثم أختبر طريقة العدّ</h2><p>البناء ممتلئ بمكعّبات متطابقة، من دون فراغات. كم مكعّبًا صغيرًا فيه؟</p></header>
+<div class="experiment">
+<figure><div class="drawing" data-model="intro" id="firstDrawing"></div><figcaption id="firstCaption">البناء قبل رفع الطبقة العليا</figcaption>
+<div class="tools" id="firstTools" hidden><button id="restoreTop" class="minor">أعيد الطبقة</button><button class="minor" id="splitFirst">أفصل الطبقتين</button></div></figure>
+<div id="predictPart">
+<label class="field"><span>أتوقّع أن في البناء هذا العدد من المكعّبات</span><input id="guess" inputmode="numeric" maxlength="6" placeholder="أكتب عددًا"></label>
+<label class="explain"><span>كيف عددتُها؟</span><textarea id="strategy" rows="3" maxlength="280" placeholder="أصف طريقة العدّ التي جرّبتها."></textarea></label>
+<button class="solid lock" id="lockGuess">أثبّت توقّعي وأرفع الطبقة العليا</button>
+<p class="caption">سأعود إلى هذا التوقّع في السؤال ٥.</p>
+</div>
+<div id="afterLift" hidden>
+<h3>بعد رفع الطبقة العليا</h3>
+<label class="field"><span>كم مربّعًا أرى على الأوجه الثلاثة الظاهرة؟</span><input id="squares" inputmode="numeric" maxlength="7" data-match="21"></label>
+<label class="field"><span>كم مكعّبًا بقي في البناء؟</span><input id="remaining" inputmode="numeric" maxlength="7" data-match="18"></label>
+<details class="replay"><summary>توقّعي قبل الرفع</summary><p data-recall></p></details>
+</div></div>
+<div id="firstCheck" hidden><div data-controls></div>
+<p class="hint" hidden>تتبّع الأوجه الثلاثة لمكعّب الزاوية. هل تمثّل ثلاث قطع؟ ثم جرّب عدّ كلّ طبقة على حدة.</p></div>
+<p class="feedback" role="status"></p>
+</article>
+
+<article class="sheet" id="q2" hidden>
+<header class="sheet-head"><div class="over">السؤال ٢ <span>/</span> الشريحة ٥</div><h2>أحسب ما تخفيه الطبقة العليا</h2><p>في كلّ صفّ ٤ مكعّبات، وفي كلّ طبقة ٣ صفوف. الطبقتان كاملتان.</p></header>
+<div class="experiment">
+<figure><div id="hiddenDrawing" class="drawing" data-model="hidden"></div><figcaption>طبقتان متطابقتان</figcaption>
+<button id="splitHidden" aria-pressed="false" class="minor">أفصل الطبقتين</button></figure>
+<div>
+<label class="field"><span>ما عمليّة الحساب التي استعملتها؟</span><input id="operation" dir="ltr" maxlength="75" placeholder="… × …"></label>
+<label class="field"><span>عدد المكعّبات في الطبقتين معًا</span><input id="hiddenTotal" inputmode="numeric" maxlength="7" data-match="24"></label>
+<label class="explain"><span>كيف حسبتُ المكعّبات التي لا أراها؟</span><textarea rows="2" maxlength="280" id="hiddenReason"></textarea></label>
+</div></div>
+<div data-controls></div><p class="hint" hidden>افصل الطبقتين وحدّد صفًّا كاملًا في السفلى. كم مرّة يتكرّر هذا الصفّ في الطبقة؟</p><p class="feedback" role="status"></p>
+</article>
+
+<article class="sheet" id="q3" hidden>
+<header class="sheet-head"><div class="over">السؤال ٣ <span>/</span> الشرائح ٦ إلى ١١</div><h2>هل اكتملت الطبقة الثالثة؟</h2><p>فوق طبقتين كاملتين مكعّب ذهبيّ واحد. في كلّ طبقة كاملة صفّان، في كلّ صفّ ٤ مكعّبات.</p></header>
+<div class="experiment">
+<figure><div id="buildDrawing" class="drawing" data-model="build" data-initial="1"></div><figcaption aria-live="polite" id="buildCaption">البناء الأصليّ قبل الإكمال</figcaption>
+<div class="tools"><button class="minor" id="addCube">أضيف مكعّبًا</button><button class="minor" id="removeCube" disabled>أتراجع</button><button class="textbtn" id="resetBuild" hidden>أعيد البناء الأصليّ</button></div></figure>
+<div><h3>أسجّل العددين قبل إضافة أيّ مكعّب</h3>
+<label class="field"><span>عدد المكعّبات مع المكعّب الذهبيّ الأوّل</span><input id="now" inputmode="numeric" maxlength="7" data-match="17"></label>
+<label class="field"><span>كم مكعّبًا أحتاج لإكمال الطبقة الثالثة؟</span><input id="missing" inputmode="numeric" maxlength="7" data-match="7"></label>
+<p class="caption" role="status" id="buildNote">بعد التسجيل، أضيف مكعّبات إلى الرسم لأختبر توقّعي.</p></div>
+</div>
+<section class="subtask"><h3>الشريحة ٩</h3><p>طول حرف المكعّب الواحد ١ سم. أختار وحدة القياس المناسبة لكلّ خانة.</p>
+<div class="fields">
+<label class="field"><span>مساحة القاعدة تساوي ٨</span><select id="areaUnit" data-match="cm2" data-units></select></label>
+<label class="field"><span>حجم طبقة كاملة يساوي ٨</span><select id="volumeUnit" data-match="cm3" data-units></select></label>
+</div>
+<label class="explain"><span>في البناء الأصليّ، لماذا لا يكفي قياس الارتفاع عند الركن الذهبيّ؟</span><textarea rows="2" maxlength="280" id="corner"></textarea></label>
+</section>
+<div data-controls></div><p class="hint" hidden>قارن ارتفاع الركن الذهبيّ بارتفاع الركن المقابل. فكّر في الفرق بين تغطية قاعدة وملء طبقة.</p><p class="feedback" role="status"></p>
+</article>
+
+<article class="sheet" id="compare" hidden>
+<header class="sheet-head"><div class="over">مقارنة شفهيّة <span>/</span> الشريحة ١٢</div><h2>هل يختلف حجم البناءين؟</h2><p>أقارن بناء السؤال ٢ ببناء السؤال ٣ بعد اكتمال الطبقة الثالثة.</p></header>
+<div class="pair"><figure><div class="drawing" data-model="hidden"></div><figcaption>طبقتان، في كلّ منهما ١٢ مكعّبًا</figcaption></figure>
+<figure><div class="drawing" data-model="build" data-initial="8"></div><figcaption>٣ طبقات، في كلّ منها ٨ مكعّبات</figcaption></figure></div>
+<h3>أصف كلّ بناء بجملة ضرب. ماذا يحدث إن أدرتُ البناء الأوّل؟</h3>
+<details class="replay"><summary>أقارن بعد المناقشة</summary><p>في البناء الأوّل <bdi dir="ltr">١٢ × ٢ = ٢٤</bdi> مكعّبًا. وفي الثاني <bdi dir="ltr">٨ × ٣ = ٢٤</bdi> مكعّبًا. عند التدوير يتبادل العرض والارتفاع دوريهما ويبقى عدد المكعّبات ثابتًا.</p></details>
+</article>
+
+<article class="sheet" id="q4" hidden>
+<header class="sheet-head"><div class="over">السؤال ٤ <span>/</span> الشريحة ١٣</div><h2>أيّ العلبتين تسع عصيرًا أكثر؟</h2><p>العلبتان على شكل متوازي مستطيلات. الأبعاد الداخليّة بالسنتيمتر.</p></header>
+<div class="choice" id="chooseBox"><label class="field"><span>قبل الحساب، أيّ علبة أتوقّع أن تسع أكثر؟</span><select id="beforeBox" data-boxes></select></label><button class="solid" id="lockBox">أثبّت توقّعي</button></div>
+<p class="replay" id="recordedBox" hidden></p>
+<table class="juice"><caption>أبعاد العلبتين وسعتهما</caption><thead><tr><th scope="col">العلبة</th><th scope="col">الطول</th><th scope="col">العرض</th><th scope="col">الارتفاع</th><th scope="col">السعة (سم³)</th></tr></thead><tbody>
+<tr><th scope="row">أ</th><td>٧</td><td>٢٫٥</td><td>١٠</td><td><input id="capA" aria-label="سعة العلبة أ بالسنتيمتر المكعّب" inputmode="decimal" maxlength="10" data-match="175" disabled></td></tr>
+<tr><th scope="row">ب</th><td>٥</td><td>٢</td><td>١٢</td><td><input id="capB" aria-label="سعة العلبة ب بالسنتيمتر المكعّب" inputmode="decimal" maxlength="10" data-match="120" disabled></td></tr>
+</tbody></table>
+<div id="calcBox" hidden>
+<div class="fields"><label class="field"><span>بعد الحساب، العلبة التي تسع أكثر هي</span><select id="afterBox" data-match="A" data-boxes></select></label>
+<label class="field"><span>الفرق بين السعتين (سم³)</span><input inputmode="decimal" id="difference" maxlength="10" data-match="55"></label></div>
+<div data-controls></div><p class="hint" hidden>احسب مساحة قاعدة كلّ علبة أولًا، واضربها في ارتفاعها. اطرح السعة الأصغر من الأكبر.</p></div><p class="feedback" role="status"></p>
+</article>
+
+<article class="sheet" id="q5" hidden>
+<header class="sheet-head"><div class="over">السؤال ٥ <span>/</span> الشريحة ١٤</div><h2>أعود إلى توقّعي الأوّل</h2><p>أقارن طريقتي الآن بالطريقة التي استعملتها في السؤال ١.</p></header>
+<div class="experiment"><figure><div class="drawing" id="centerDrawing" data-model="center"></div><figcaption id="centerCaption">مكعّب الوسط في الطبقة الوسطى</figcaption><button class="minor" id="centerBtn" aria-pressed="false">أُخرج مكعّب الوسط</button></figure>
+<div><div class="replay"><strong>توقّعي الأوّل</strong><p data-recall></p><a href="#q1" id="returnGuess">أسجّل توقّعي في السؤال ١</a></div>
+<label class="explain"><span>كيف تضمن طريقتي أن أحسب مكعّب الوسط مرّة واحدة؟</span><textarea id="middleReason" maxlength="280" rows="4"></textarea></label></div></div>
+<div data-controls></div><p class="hint" hidden>حدّد الطبقة التي ينتمي إليها مكعّب الوسط. هل ظهر في طبقة ثانية عند العدّ؟</p><p class="feedback" role="status"></p>
+</article>
+
+<article class="sheet" id="exit" hidden>
+<header class="sheet-head"><div class="over">الشريحة ١٥ <span>/</span> أجيب بمفردي</div><h2>بطاقة الخروج</h2><p>صندوق على شكل متوازي مستطيلات، مساحة قاعدته ١٠ سم² وحجمه ٣٠ سم³. سُمك كلّ طبقة ١ سم.</p></header>
+<div class="experiment"><figure><div class="drawing" data-model="base"></div><figcaption>طبقة واحدة بسُمك ١ سم</figcaption></figure>
+<div><div class="fields"><label class="field"><span>حجم طبقة واحدة</span><input inputmode="decimal" id="layerVolume" data-match="10" maxlength="7"></label><label class="field"><span>وحدة الحجم</span><select id="layerUnit" data-match="cm3" data-units></select></label></div>
+<label class="field"><span>عدد الطبقات التي تملأ الصندوق</span><input inputmode="numeric" id="layerCount" data-match="3" maxlength="7"></label>
+<label class="explain"><span>عرفتُ عدد الطبقات لأنّ…</span><textarea id="exitReason" rows="3" maxlength="280"></textarea></label></div></div>
+<div data-controls></div><p class="feedback" role="status"></p>
+</article>
+<nav class="pager" aria-label="الانتقال بين الأنشطة"><a id="prev">السابق</a><a id="next">التالي</a></nav>
+</div>
+</div>
+<section class="save-block"><h2>ورقة إجاباتي</h2>
+<p id="saveNote">تبقى الإجابات في هذا التبويب حتى إغلاقه. احفظ نسخة للطباعة إذا أردت تسليمها لمعلّمك.</p>
+<div class="actions"><button class="solid" id="printAnswers">طباعة إجاباتي أو حفظها PDF</button><button class="textbtn" id="reset">بدء محاولة جديدة</button></div>
+</section>
+<details class="teacher" id="teacher"><summary>دليل المعلّم للعرض في ٢٠ دقيقة</summary>
+<div class="teacherbody"><p>يعرض كلّ سؤال رقم الشريحة الموافقة له. يكتب كلّ طالب توقّعه وطريقته قبل المناقشة. تأكّد من تثبيت التوقّع في أوّل سؤال قبل رفع الطبقة.</p>
+<table><thead><tr><th>الشرائح</th><th>الوقت</th><th>ما ألاحظه في عمل الطالب</th></tr></thead><tbody>
+<tr><th>١ إلى ٤</th><td>٤ د و٤٥ ث</td><td>يميّز بين مربّعات الأوجه الظاهرة والمكعّبات الباقية بعد رفع الطبقة.</td></tr>
+<tr><th>٥</th><td>د و٣٠ ث</td><td>يشرح أين حسب مكعّبات الطبقة السفلى.</td></tr>
+<tr><th>٦ إلى ١١</th><td>٧ د و١٠ ث</td><td>يميّز بين المكتمل والناقص ويبرّر اختياره لوحدتَي القياس.</td></tr>
+<tr><th>١٢</th><td>د و١٠ ث</td><td>يقارن شفهيًّا بين البناءين بعد الإكمال.</td></tr>
+<tr><th>١٣</th><td>٢ د و٢٥ ث</td><td>يسجّل توقّعه قبل الحساب ويقارن السعتين.</td></tr>
+<tr><th>١٤</th><td>د و١٠ ث</td><td>يفسّر كيف عدّ مكعّب المركز مرّة واحدة.</td></tr>
+<tr><th>١٥</th><td>د و٥٠ ث</td><td>يختار وحدة الحجم ويعلّل عدد الطبقات.</td></tr></tbody></table>
+<p>يتحقّق التطبيق من الأعداد والاختيارات. يناقش المعلّم مع الطالب تفسيراته المكتوبة. يستطيع الطالب حفظ إجاباته من نافذة الطباعة ومشاركتها بنفسه.</p></div></details>
+</main>
+<footer class="sitefoot"><div class="wrap">الكلية الإبراهيمية بالقدس <span>م. زهدي زاهدة</span></div></footer>
+</div>
+<div id="paper" hidden>
+<div class="student">
+<header><span>الكلية الإبراهيمية بالقدس</span><span>الرياضيات  ·  الصف السابع الأساسي</span><span>ورقة الطالب</span></header>
+<div class="headrow"><h1>كيف أعدّ المكعّبات المخفيّة؟</h1><div class="info">الاسم <span class="blank" style="width:166px"></span> الشعبة <span class="blank" style="width:49px"></span></div></div>
+<p class="subtitle">أعمل مع كل شريحة في وقتها. أكتب إجابتي قبل النقاش وأحتفظ بتوقّعي الأوّل.</p>
+<section class="stage  first"><div><div class="flex"><h2>١. أتوقّع ثم أختبر طريقة العدّ</h2><span class="hint">الشرائح ١ إلى ٤</span></div>
+<p>المكعّب ممتلئ بلا فراغات. أتوقّع أن فيه <span class="blank" style="width:49px"></span> مكعّبًا صغيرًا.</p>
+<div class="ansline">كيف عددتُها؟</div>
+<p>بعد رفع الطبقة العليا، كم مربّعًا أرى على الأوجه الثلاثة الظاهرة؟</p>
+<p>أرى <span class="blank" style="width:50px"></span> مربّعًا، وبقي في البناء <span class="blank" style="width:50px"></span> مكعّبًا.</p></div><div class="graphic"><div class="printed" data-model="intro"></div></div></section>
+<section class="stage  "><div><div class="flex"><h2>٢. أحسب ما تخفيه الطبقة العليا</h2><span class="hint">الشريحة ٥</span></div>
+<p>في كلّ صفّ ٤ مكعّبات، وفي كلّ طبقة ٣ صفوف. الطبقتان كاملتان.</p>
+<div class="ansline">ما عمليّة الحساب التي تعطيني عدد المكعّبات في البناء؟</div>
+<div class="ansline">كيف حسبتُ المكعّبات التي لا أراها؟</div></div><div class="graphic"><div class="printed" data-model="hidden"></div></div></section>
+<section class="stage  "><div><div class="flex"><h2>٣. هل اكتملت الطبقة الثالثة؟</h2><span class="hint">الشرائح ٦ إلى ١١</span></div>
+<p>فوق طبقتين مكعّب ذهبي. في الطبقة الكاملة صفّان من ٤ مكعّبات.</p>
+<p>عدد المكعّبات الآن <span class="blank" style="width:40px"></span> وأحتاج إلى <span class="blank" style="width:40px"></span> أخرى لإكمال الطبقة الثالثة.</p>
+<div class="ansline">لماذا لا يكفي قياس الارتفاع عند الركن الذهبي؟</div>
+<p>إذا كان طول حرف المكعّب ١ سم، فمساحة القاعدة ٨ <span class="blank" style="width:46px"></span> وحجم طبقة كاملة ٨ <span class="blank" style="width:42px"></span>.</p></div><div class="graphic"><div class="printed" data-model="build"></div></div></section>
+<section class="stage wide "><div><div class="flex"><h2>٤. أيّ العلبتين تسع عصيرًا أكثر؟</h2><span class="hint">الشريحة ١٣  ·  الأبعاد الداخليّة بالسنتيمتر</span></div>
+<div class="capacity">
+<table><thead><tr><th>العلبة</th><th>الطول</th><th>العرض</th><th>الارتفاع</th><th>السعة (سم³)</th></tr></thead><tbody><tr><td>أ</td><td>٧</td><td>٢٫٥</td><td>١٠</td><td></td></tr><tr><td>ب</td><td>٥</td><td>٢</td><td>١٢</td><td></td></tr></tbody></table>
+<div><p>قبل الحساب، أتوقّع أنّ العلبة <span class="blank" style="width:38px"></span> تسع أكثر.</p>
+<p>بعد الحساب، تبيّن أنّ العلبة <span class="blank" style="width:38px"></span> تسع أكثر.</p><p>الفرق بين السعتين <span class="blank" style="width:76px"></span> سم³.</p></div></div></div></section>
+<section class="stage wide "><div><div class="flex"><h2>٥. أعود إلى توقّعي الأوّل</h2><span class="hint">الشريحة ١٤</span></div>
+<div class="ansline">كيف تضمن طريقتي أن أحسب مكعّب الوسط مرّة واحدة؟</div></div></section>
+<div class="exit">
+<div class="flex"><h2>بطاقة الخروج</h2><span class="hint">الشريحة ١٥  ·  أجيب بمفردي</span></div>
+<p>صندوق على شكل متوازي مستطيلات. مساحة قاعدته ١٠ سم² وحجمه ٣٠ سم³. سُمك كلّ طبقة ١&nbsp;سم.</p>
+<p>حجم الطبقة الواحدة <span class="blank" style="width:51px"></span> <span class="unit">وأُحيط وحدته بدائرة (سم² / سم³)</span> &nbsp; &nbsp; عدد الطبقات التي تملأ الصندوق <span class="blank" style="width:50px"></span>.</p>
+<div class="ansline">عرفتُ عدد الطبقات لأنّ</div></div>
+<footer><span>م. زهدي زاهدة</span><span>درس الحجم  ·  مكعّبات الوحدة والطبقات</span></footer></div></div>
+<div id="responses" hidden></div>
+<script>
+'use strict';
+// Orthographic isometric projection. The front corner has the largest x and y.
+function volumeModel(kind, state = 0) {
+  const blue = ['#bce3f4', '#7fbddd', '#4f95be'];
+  const teal = ['#b9eadc', '#71c8b0', '#42a28d'];
+  const gold = ['#ffe4a1', '#ffc35c', '#df9333'];
+  const mint = ['#dcf5e6', '#9ddcc2', '#64b99f'];
+  const indigo = ['#d9eeff', '#96c7e6', '#639dc6'];
+  const stateNumber = Math.trunc(Number(state)) || 0;
+  const topCount = Math.max(1, Math.min(8, stateNumber));
+  const countLabel = '٠١٢٣٤٥٦٧٨'[topCount];
+  let cols = 3, rows = 3, levels = 3, offset = 0, lift = 0;
+  let label, palette = [blue, teal, gold];
+  switch (kind) {
+    case 'intro':
+      palette = [indigo, indigo, indigo];
+      label = 'مكعّب ممتلئ، على كلّ وجه ظاهر ثلاثة صفوف، في كلّ صفّ ثلاثة مربّعات. عند الركن العلويّ الأماميّ مكعّب ذهبيّ.';
+      if (stateNumber > 0) {
+        levels = 2;
+        label = 'بعد رفع الطبقة العليا تبقى طبقتان. ما زال الوجه العلويّ يتكوّن من ثلاثة صفوف من ثلاثة مربّعات.';
+      }
+      if (stateNumber === 2) {
+        palette = [blue, teal];
+        offset = 86; lift = 85;
+        label = 'الطبقتان الباقيتان منفصلتان. قارن صفوف الطبقة العليا بصفوف الطبقة السفلى.';
+      }
+      break;
+    case 'hidden':
+      cols = 4; levels = 2;
+      label = 'طبقتان كاملتان، في كلّ منهما ثلاثة صفوف من أربعة مكعّبات. الطبقة الخضراء تغطّي الزرقاء.';
+      if (stateNumber) {
+        offset = 121; lift = 104;
+        label = 'فصلنا الطبقة الخضراء عن الزرقاء، فأصبحت صفوف الطبقة السفلى كلّها ظاهرة.';
+      }
+      break;
+    case 'build':
+      cols = 4; rows = 2;
+      label = 'طبقتان كاملتان من صفّين، في كلّ صفّ أربعة مكعّبات. عدد المكعّبات الذهبيّة في الطبقة الثالثة حاليًّا ' + countLabel + '.';
+      break;
+    case 'center':
+      palette = [blue, teal, mint];
+      offset = 122; lift = 69;
+      label = stateNumber
+        ? 'أُخرج مكعّب المركز. لاحظ الفجوة بين مكعّبات الطبقة الوسطى.'
+        : 'الطبقات الثلاث منفصلة. يظهر مكعّب ذهبيّ في مركز الطبقة الوسطى، تحيط به المكعّبات الخضراء.';
+      break;
+    case 'base':
+      cols = 5; rows = 2; levels = 1;
+      label = 'طبقة واحدة سُمكها سنتيمتر واحد تغطّي قاعدة الصندوق، مرتّبة في صفّين من خمسة مكعّبات.';
+      break;
+    case 'hero':
+      offset = 104; lift = 72;
+      label = 'ثلاث طبقات متطابقة من مكعّبات الوحدة، فُصلت قليلًا لتظهر صفوف كلّ طبقة.';
+      break;
+    default:
+      throw new RangeError('Unknown volume model');
+  }
+
+  function exists(x, y, z) {
+    if (x < 0 || x >= cols || y < 0 || y >= rows || z < 0 || z >= levels) return false;
+    if (kind === 'center' && stateNumber && x === 1 && y === 1 && z === 1) return false;
+    // Fill from the near corner, one row at a time.
+    if (kind === 'build' && z === 2) return (rows - 1 - y) * cols + (cols - 1 - x) < topCount;
+    return true;
+  }
+
+  const ax = 20 * Math.sqrt(3);
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+  let faces = '';
+  function face(points, fill) {
+    faces += '<polygon fill="' + fill + '" points="' + points.join(' ') + '"/>';
+  }
+  for (let z = 0; z < levels; ++z) {
+    // Each separated layer has the same displacement at its top and bottom.
+    function project(x, y, h) {
+      const u = (x - y) * ax + z * offset;
+      const v = (x + y) * 20 - h * 40 - z * lift;
+      left = Math.min(left, u); right = Math.max(right, u);
+      top = Math.min(top, v); bottom = Math.max(bottom, v);
+      return (+u.toFixed(3)) + ',' + v;
+    }
+    for (let y = 0; y < rows; ++y) {
+      for (let x = 0; x < cols; ++x) {
+        if (!exists(x, y, z)) continue;
+        const accent = (kind === 'intro' && x === 2 && y === 2 && z === 2)
+          || (kind === 'center' && x === 1 && y === 1 && z === 1);
+        const color = accent ? gold : palette[z];
+        const l = project(x, y + 1, z + 1);
+        const r = project(x + 1, y, z + 1);
+        const f = project(x + 1, y + 1, z + 1);
+        const b = project(x + 1, y + 1, z);
+        if (!exists(x, y + 1, z)) {
+          face([l, f, b, project(x, y + 1, z)], kind === 'center' && y + 1 < rows ? '#337462' : color[1]);
+        }
+        if (!exists(x + 1, y, z)) {
+          face([f, r, project(x + 1, y, z), b], kind === 'center' && x + 1 < cols ? '#215952' : color[2]);
+        }
+        if (lift || !exists(x, y, z + 1)) {
+          face([project(x, y, z + 1), r, f, l], kind === 'center' && accent ? '#ffbc36' : color[0]);
+        }
+      }
+    }
+  }
+  const box = [left - 5, top - 5, right - left + 10, bottom - top + 10]
+    .map(n => +n.toFixed(3)).join(' ');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + box
+    + '" role="img" aria-label="' + label + '" preserveAspectRatio="xMidYMid meet">'
+    + '<g stroke="#16483f" stroke-width="1.55" stroke-linejoin="round">'
+    + faces + '</g></svg>';
+}
+
+const byId = id => document.getElementById(id);
+const all = (s, root = document) => Array.from(root.querySelectorAll(s));
+const sheets = all('.sheet');
+const nav = all('.stage-link');
+const inputs = all('.sheet input, .sheet textarea, .sheet select');
+const storageKey = 'math-apps:volume:grade7:1';
+const number = n => String(n).replace(/\d/g, c => '٠١٢٣٤٥٦٧٨٩'[+c]);
+const value = id => byId(id).value.trim();
+const numeric = s => s.trim().replace(/[٠-٩]/g, c => c.charCodeAt(0)-1632)
+  .replace(/[۰-۹]/g, c => c.charCodeAt(0)-1776).replace(/[٫,]/g,'.');
+const validNumber = s => /^\d+(?:\.\d+)?$/.test(numeric(s));
+const written = s => /[\p{L}\p{N}]/u.test(s);
+const selLabel = id => byId(id).selectedOptions[0]?.textContent || '';
+const saveFail = () => byId('saveNote').textContent = 'التخزين المؤقّت غير متاح. اطبع إجاباتك قبل مغادرة الصفحة.';
+let progress = {guess:false,box:false};
+let first = 0, additions = 0;
+for (const select of all('select[data-boxes]')) {
+  select.add(new Option('أختار العلبة',''));
+  select.add(new Option('أ','A')); select.add(new Option('ب','B'));
+}
+for (const select of all('select[data-units]')) {
+  select.add(new Option('أختار الوحدة',''));
+  select.add(new Option('سم²','cm2')); select.add(new Option('سم³','cm3'));
+}
+for (const box of all('[data-controls]')) {
+  const q = box.closest('.sheet').id;
+  const btn = document.createElement('button');
+  btn.className = 'solid check';
+  btn.textContent = q === 'q5' ? 'أراجع تفسيري' : q === 'exit' ? 'أراجع بطاقة الخروج' : 'أتحقّق من إجاباتي';
+  box.className = 'checkbar';
+  box.append(btn);
+  const hint = box.nextElementSibling;
+  if(hint?.matches('.hint')) {
+    const help = document.createElement('button');
+    help.className='textbtn';
+    help.textContent='تلميح';
+    hint.id=q+'Hint';
+    help.setAttribute('aria-expanded','false');
+    help.setAttribute('aria-controls',hint.id);
+    help.onclick=()=>{
+      hint.hidden=!hint.hidden;
+      help.setAttribute('aria-expanded',String(!hint.hidden));
+      help.textContent=hint.hidden?'تلميح':'إخفاء التلميح';
+    };
+    box.append(help);
+  }
+  btn.onclick=()=>check(byId(q));
+}
+function draw(element, state) {
+  element.innerHTML = volumeModel(element.dataset.model, state);
+}
+for(const element of all('[data-model]')) draw(element, Number(element.dataset.initial)||0);
+
+function save(){
+  const answers=Object.fromEntries(inputs.map(e=>[e.id,e.value]));
+  try{sessionStorage.setItem(storageKey,JSON.stringify({answers,progress}));}catch{saveFail();}
+}
+function restore(){
+  try{
+    const state=JSON.parse(sessionStorage.getItem(storageKey)||'null');
+    if(!state) return;
+    for(const e of inputs) if(typeof state.answers?.[e.id]==='string')e.value=state.answers[e.id];
+    progress.guess=!!(state.progress?.guess && validNumber(value('guess')) && written(value('strategy')));
+    progress.box=!!(state.progress?.box && value('beforeBox'));
+  }catch{saveFail();}
+}
+function updateCount(){
+  let done=0;
+  for(const [i,s] of sheets.entries()){
+    const hasAnswers=s.id!=='compare' && all('input,select,textarea',s).every(f=>written(f.value))
+      && (s.id!=='q1'||progress.guess) && (s.id!=='q4'||progress.box);
+    nav[i].classList.toggle('done',hasAnswers);
+    if(hasAnswers) done++;
+  }
+  byId('counter').textContent='أكملتُ '+number(done)+' من ٦';
+  byId('answered').value=done;
+}
+function feedback(sheet,msg,ok=false){
+  const p=sheet.querySelector('.feedback');
+  p.textContent=msg;
+  p.classList.toggle('ok',ok);
+}
+function clearResult(s){
+  feedback(s,'');
+  for(const e of all('[aria-invalid]',s))e.removeAttribute('aria-invalid');
+}
+function fail(id,msg){
+  const e=byId(id);
+  e.setAttribute('aria-invalid','true');
+  feedback(e.closest('.sheet'),msg);
+  e.focus();
+}
+function syncFirst(){
+  byId('predictPart').hidden=progress.guess;
+  for(const id of ['afterLift','firstTools','firstCheck'])byId(id).hidden=!progress.guess;
+  for(const el of all('[data-recall]'))el.textContent=progress.guess ?
+    'توقّعتُ '+value('guess')+' مكعّبًا. '+value('strategy'):'لم أسجّل توقّعي بعد.';
+  byId('returnGuess').hidden=progress.guess;
+  showFirst(progress.guess?1:0);
+}
+function showFirst(state){
+  first=state;draw(byId('firstDrawing'),first);
+  byId('restoreTop').textContent=first?'أعيد الطبقة':'أرفع الطبقة العليا';
+  byId('firstCaption').textContent=['البناء قبل رفع الطبقة العليا','البناء بعد رفع الطبقة العليا','الطبقتان الباقيتان بعد الفصل'][first];
+  byId('splitFirst').hidden=!first;
+  byId('splitFirst').textContent=first===2?'أضمّ الطبقتين':'أفصل الطبقتين';
+}
+byId('lockGuess').onclick=()=>{
+  if(!/^\d+$/.test(numeric(value('guess'))) || Number(numeric(value('guess')))<=0)return fail('guess','اكتب عددًا صحيحًا موجبًا يمثّل توقّعك.');
+  if(!written(value('strategy')))return fail('strategy','اكتب طريقتك الأولى بكلماتك أو بعمليّة حسابيّة.');
+  progress.guess=true;save();clearResult(byId('q1'));syncFirst();updateCount();
+  byId('q1').scrollIntoView({block:'start'});
+};
+byId('restoreTop').onclick=()=>showFirst(first?0:1);
+byId('splitFirst').onclick=()=>showFirst(first===2?1:2);
+function toggleModel(button,id,a,b,after){
+  byId(button).onclick=()=>{
+    const el=byId(button);
+    const on=el.getAttribute('aria-pressed')!=='true';
+    el.setAttribute('aria-pressed',String(on));
+    el.textContent=on?b:a;
+    draw(byId(id),Number(on));if(after)after(on);
+  };
+}
+toggleModel('splitHidden','hiddenDrawing','أفصل الطبقتين','أضمّ الطبقتين');
+toggleModel('centerBtn','centerDrawing','أُخرج مكعّب الوسط','أعيد مكعّب الوسط',on=>{
+  byId('centerCaption').textContent=on?'هل تغيّر عدد المكعّبات في الطبقتين الأخريين؟':'مكعّب الوسط في الطبقة الوسطى';
+});
+function setBuild(n){
+  additions=Math.min(7,Math.max(0,n));
+  draw(byId('buildDrawing'),additions+1);
+  byId('addCube').disabled=additions===7;
+  byId('removeCube').disabled=additions===0;
+  byId('resetBuild').hidden=additions===0;
+  byId('buildCaption').textContent=additions?'أضفتُ '+number(additions)+' إلى المكعّب الأوّل'+(additions===7?' واكتملت الطبقة.':'.'):'البناء الأصليّ قبل الإكمال';
+  byId('buildNote').textContent=additions?'تخصّ الإجابتان البناء الأصليّ قبل الإضافة.':'بعد التسجيل، أضيف مكعّبات إلى الرسم لأختبر توقّعي.';
+}
+byId('addCube').onclick=()=>{
+  for(const id of ['now','missing']){
+    if(!/^\d+$/.test(numeric(value(id)))){
+      byId('buildNote').textContent='اكتب العددين قبل تجربة الإضافة.';
+      byId(id).setAttribute('aria-invalid','true');byId(id).focus();return;
+    }
+  }
+  setBuild(additions+1);
+};
+byId('removeCube').onclick=()=>setBuild(additions-1);
+byId('resetBuild').onclick=()=>setBuild(0);
+function syncBox(){
+  byId('chooseBox').hidden=progress.box;
+  byId('recordedBox').hidden=byId('calcBox').hidden=!progress.box;
+  byId('capA').disabled=byId('capB').disabled=!progress.box;
+  if(progress.box)byId('recordedBox').textContent='قبل الحساب، توقّعتُ أن تسع العلبة «'+selLabel('beforeBox')+'» أكثر. أكمل الآن عمود السعة.';
+}
+byId('lockBox').onclick=()=>{
+  if(!value('beforeBox'))return fail('beforeBox','اختر العلبة التي تتوقّع أن تسع أكثر قبل الحساب.');
+  progress.box=true;save();clearResult(byId('q4'));syncBox();updateCount();byId('capA').focus();
+};
+function check(s){
+  clearResult(s);
+  const missing=[],incorrect=[];
+  for(const f of all('input,select,textarea',s)){
+    const v=f.value.trim();
+    if(!written(v))missing.push(f);
+    else if(f.dataset.match){
+      const valid=f.tagName==='SELECT' ? v===f.dataset.match : validNumber(v)&&Number(numeric(v))===Number(f.dataset.match);
+      if(!valid)incorrect.push(f);
+    }
+  }
+  for(const f of [...missing,...incorrect])f.setAttribute('aria-invalid','true');
+  if(missing.length){
+    feedback(s,'أكمل الخانات المظلّلة، بما فيها التفسير المطلوب. عدد الخانات الفارغة '+number(missing.length)+'.');
+    missing[0].focus();return;
+  }
+  const rethink={
+    q1:'هل فرّقت بين مربّعات الأوجه الثلاثة ومكعّبات الطبقتين المتبقّيتين؟',
+    q2:'احسب عدد مكعّبات صفّ كامل، ثم طبقة كاملة، ثم الطبقتين.',
+    q3:incorrect.some(e=>e.matches('select'))?'فكّر في وحدة تغطية السطح ووحدة ملء الحيّز.':'عُد إلى البناء قبل الإضافة. احسب المكعّب الذهبيّ مرّة واحدة فقط.',
+    q4:'استعمل الأبعاد الداخليّة، وتذكّر أنّ عرض العلبة أ يساوي اثنين ونصفًا.',
+    exit:'تحقّق من حجم طبقة واحدة ووحدته، ثم قارن حجمها بحجم الصندوق.'
+  };
+  if(incorrect.length){
+    feedback(s,'راجع الخانات المظلّلة. '+rethink[s.id]);return;
+  }
+  const success={
+    q1:'العددان بعد الرفع صحيحان. احتفظنا بتوقّعك الأوّل للسؤال ٥.',
+    q2:'العدد الكلّي صحيح. اشرح لمعلّمك كيف تمثّل عمليّتك مكعّبات الطبقة المخفيّة.',
+    q3:'أحسنت في حساب العددين واختيار وحدتَي القياس. ناقش مع معلّمك سبب اختلاف الارتفاع بين الأركان.',
+    q4:'حسبت السعتين والفرق بينهما بصورة صحيحة. '+(value('beforeBox')===value('afterBox')?'ما الذي أيّد توقّعك الأوّل؟':'ما الذي غيّر توقّعك الأوّل؟'),
+    q5:'سجّلتَ تفسيرك. راجعه مع معلّمك. هل حدّدت طبقة مكعّب الوسط وبيّنت لماذا لا يتكرّر عدّه؟',
+    exit:'أحسنت في حساب حجم الطبقة وعدد الطبقات واختيار الوحدة. راجع مع المعلّم ما يمثّله كلّ عدد في تفسيرك.'
+  };
+  feedback(s,success[s.id],true);
+}
+for(const el of inputs) el.addEventListener('input',()=>{
+  clearResult(el.closest('.sheet'));updateCount();save();
+});
+const navLabels=['السؤال ١','السؤال ٢','السؤال ٣','المقارنة','السؤال ٤','السؤال ٥','بطاقة الخروج'];
+function activate(){
+  const hash=location.hash.slice(1);
+  const index=Math.max(0,sheets.findIndex(s=>s.id===hash));
+  sheets.forEach((s,i)=>{
+    s.hidden=i!==index;
+    if(i===index)nav[i].setAttribute('aria-current','step');else nav[i].removeAttribute('aria-current');
+  });
+  for(const [id,step] of [['prev',-1],['next',1]]){
+    const el=byId(id),to=index+step;
+    el.hidden=!sheets[to];
+    if(sheets[to]){
+      el.href='#'+sheets[to].id;
+      el.textContent=step===1?'التالي، '+navLabels[to]+' ←':'→ '+navLabels[to];
+    }
+  }
+  if(hash===sheets[index].id){
+    const title=sheets[index].querySelector('h2');
+    title.tabIndex=-1;title.focus({preventScroll:true});sheets[index].scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',activate);
+nav.concat(byId('begin')).forEach(a=>a.addEventListener('click',()=>{
+  if(a.hash===location.hash)activate();
+}));
+byId('reset').onclick=()=>{
+  if(!confirm('هل تريد مسح التوقّعات والإجابات في هذا التبويب وبدء محاولة جديدة؟'))return;
+  try{sessionStorage.removeItem(storageKey);}catch{}
+  for(const f of inputs)f.value='';
+  location.replace(location.href.split('#')[0]+'#q1');
+  location.reload();
+};
+const groups=[
+  [['guess','توقّعي الأوّل'],['strategy','طريقة العدّ'],['squares','مربّعات الأوجه الظاهرة بعد الرفع'],['remaining','المكعّبات الباقية']],
+  [['operation','عمليّة الحساب'],['hiddenTotal','عدد المكعّبات'],['hiddenReason','كيف حسبتُ المخفيّ؟']],
+  [['now','عدد المكعّبات في البناء الأصليّ'],['missing','عدد المكعّبات الناقصة'],['corner','سبب عدم كفاية قياس الركن'],['areaUnit','وحدة مساحة القاعدة'],['volumeUnit','وحدة حجم الطبقة']],
+  [['beforeBox','توقّعي قبل الحساب'],['capA','سعة أ (سم³)'],['capB','سعة ب (سم³)'],['afterBox','العلبة الأكبر سعةً'],['difference','الفرق (سم³)']],
+  [['middleReason','كيف حسبتُ مكعّب الوسط مرّة واحدة؟']],
+  [['layerVolume','حجم الطبقة الواحدة'],['layerUnit','الوحدة'],['layerCount','عدد الطبقات'],['exitReason','عرفتُ عدد الطبقات لأنّ…']]
+];
+function makeAnswers(){
+  const root=byId('responses');root.replaceChildren();
+  root.classList.toggle('extended',all('.sheet textarea').reduce((n,f)=>n+Math.ceil(f.value.trim().length/67)+(f.value.match(/\n/g)||[]).length,0)>9);
+  const add=(target,tag,copy)=>{const el=document.createElement(tag);el.textContent=copy;target.append(el);return el;};
+  add(root,'header','الكلية الإبراهيمية بالقدس     /     الرياضيات للصف السابع الأساسي');
+  add(root,'h1','إجاباتي عن ورقة الحجوم');
+  add(root,'p','الاسم .............................................................      الشعبة .......................');
+  groups.forEach((group,i)=>{
+    const part=add(root,'section','');
+    const title=byId(i===5?'exit':'q'+(i+1)).querySelector('h2').textContent;
+    add(part,'h2',i===5?title:number(i+1)+'. '+title);
+    for(const [id,label] of group){
+      const p=add(part,'p','');
+      add(p,'b',label+'    ');
+      add(p,'span',value(id)?(byId(id).tagName==='SELECT'?selLabel(id):value(id)):'............................');
+    }
+  });
+}
+byId('blankPrint').onclick=()=>{document.body.classList.remove('filled');window.print();};
+byId('printAnswers').onclick=()=>{makeAnswers();document.body.classList.add('filled');window.print();};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled'));
+restore();syncFirst();syncBox();updateCount();activate();
+
+</script>
+</body></html>
