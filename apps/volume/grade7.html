@@ -113,6 +113,10 @@ input::placeholder,textarea::placeholder{color:#647a6b;font-weight:400}
 @media(max-width:400px),(min-width:681px) and (max-width:730px),(min-width:941px) and (max-width:1000px){.cube-calc{gap:4px}#q2 .cube-calc .field span{font-size:.79rem}}
 .subtask{border-top:1px dashed var(--edge);margin:20px 0 0;padding-top:16px}
 .subtask p{margin:0 0 10px}
+.subtask[aria-current="step"]{border-top-color:transparent;border-radius:10px;background:#fff8e6;box-shadow:inset -4px 0 #b87e18;padding:14px}
+.subtask h3{line-height:1.65}
+#layer9{scroll-margin-bottom:18px}
+.from-deck .subtask{scroll-margin-top:82px}
 .checkbar{gap:18px}
 .feedback:not(:empty),.hint:not([hidden]){padding:12px 15px;font-size:.96em}
 .feedback.ok{border-inline-start:3px solid #2f8061}
@@ -354,12 +358,14 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <label class="field"><span>كم مكعّبًا أحتاج لإكمال الطبقة الثالثة؟</span><input id="missing" inputmode="numeric" maxlength="7" data-match="7"></label>
 <p class="caption" role="status" id="buildNote">بعد التسجيل، أضيف مكعّبات إلى الرسم لأختبر توقّعي.</p></div>
 </div>
-<section class="subtask"><h3>الشريحة ٩</h3><p>طول حرف المكعّب الواحد ١ سم. أختار وحدة القياس المناسبة لكلّ خانة.</p>
+<section class="subtask" id="layer9" aria-labelledby="task9"><h3 id="task9">الشريحة ٩ · هل الطبقة الثالثة كاملة؟</h3>
+<label class="explain"><span>في البناء الأصليّ، لماذا لا يكفي قياس الارتفاع عند الركن الذهبيّ؟</span><textarea rows="2" maxlength="280" id="corner"></textarea></label>
+</section>
+<section class="subtask" id="layer10" aria-labelledby="task10"><h3 id="task10">الشريحة ١٠ · مساحة القاعدة وحجم الطبقة</h3><p>طول حرف المكعّب الواحد ١ سم. أختار وحدة القياس المناسبة لكلّ خانة.</p>
 <div class="fields">
 <label class="field"><span>مساحة القاعدة تساوي ٨</span><select id="areaUnit" data-match="cm2" data-units></select></label>
 <label class="field"><span>حجم طبقة كاملة يساوي ٨</span><select id="volumeUnit" data-match="cm3" data-units></select></label>
 </div>
-<label class="explain"><span>في البناء الأصليّ، لماذا لا يكفي قياس الارتفاع عند الركن الذهبيّ؟</span><textarea rows="2" maxlength="280" id="corner"></textarea></label>
 </section>
 <div data-controls></div><p class="hint" hidden>قارن ارتفاع الركن الذهبيّ بارتفاع الركن المقابل. فكّر في الفرق بين تغطية قاعدة وملء طبقة.</p><p class="feedback" role="status"></p>
 </article>
@@ -784,6 +790,18 @@ const validSource=Number.isInteger(lessonSource)&&lessonSource>=1&&lessonSource<
 const embeddedSlides=lessonParams.get('embed')==='slides' && window.self!==window.top;
 document.documentElement.classList.toggle('in-slides',embeddedSlides);
 document.documentElement.classList.toggle('from-deck',validSource&&!embeddedSlides);
+function showLayerTask(slide){
+  const target=slide===9||slide===10?byId('layer'+slide):null;
+  const previous=document.querySelector('#q3 .subtask[aria-current="step"]');
+  if(previous)previous.removeAttribute('aria-current');
+  if(target)target.setAttribute('aria-current','step');
+  if(!target&&!previous)return;
+  requestAnimationFrame(()=>{
+    if(byId('q3').hidden)return;
+    (target||byId('q3')).scrollIntoView({block:slide===9?'end':target?'center':'start',behavior:'instant'});
+  });
+}
+if(embeddedSlides)window.showLayerTask=showLayerTask;
 function activate(){
   const hash=location.hash.slice(1);
   const index=Math.max(0,sheets.findIndex(s=>s.id===hash));
@@ -806,6 +824,7 @@ function activate(){
   if(hash===sheets[index].id){
     const title=sheets[index].querySelector('h2');
     title.tabIndex=-1;title.focus({preventScroll:true});sheets[index].scrollIntoView({block:'start'});
+    if(hash==='q3'&&validSource)showLayerTask(lessonSource);
   }
 }
 window.addEventListener('hashchange',activate);
