@@ -250,10 +250,22 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
-</head>
+<style media="screen">
+.lesson-nav{display:flex;align-items:center;gap:18px;font-weight:700;flex-wrap:wrap}
+.lesson-nav a{font-size:.96rem;color:#184b3c;text-underline-offset:4px}
+.lesson-nav .goto-slides{padding:6px 18px;border-radius:8px;background:#163e34;text-decoration:none;color:#fff}
+.from-deck .mast{position:sticky;top:0;z-index:20}
+.from-deck .sheet{scroll-margin-top:80px}
+.from-deck .stage-nav{top:74px}
+.in-slides .mast,.in-slides .hero,.in-slides .sitefoot,.in-slides .teacher{display:none}
+.in-slides .course{margin:12px 0 18px}
+.in-slides .sheet{scroll-margin-top:10px}
+@media(max-width:820px){.lesson-nav{gap:12px}.lesson-nav a{font-size:.91rem}.lesson-nav .goto-slides{padding:5px 12px}.mast .bar{flex-wrap:wrap;justify-content:center;gap:4px 12px;padding-block:7px}.from-deck .brand{display:none}.from-deck .sheet{scroll-margin-top:65px}}
+@media(max-width:460px){.lesson-nav{justify-content:center;gap:10px}.lesson-nav a{font-size:.82rem}.lesson-nav .goto-slides{padding:4px 10px}.mast .brand{font-size:.86rem}.mast .mark{width:25px;height:25px;font-size:19px}}
+</style></head>
 <body>
 <div id="app">
-<header class="mast"><div class="wrap bar"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">∑</span>مختبر تطبيقات الرياضيات</a><a class="teacher-link" href="index.html">أوراق الحجوم</a></div></header>
+<header class="mast"><div class="wrap bar"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">∑</span>مختبر تطبيقات الرياضيات</a><nav class="lesson-nav" aria-label="مواد درس الحجم"><a class="goto-slides" id="slidesLink" href="grade7-slides.html#1">عرض الدرس</a><a id="planLink" href="grade7-slides.html?view=plan#1">تحضير الدرس</a><a class="teacher-link" href="index.html">أوراق الحجوم</a></nav></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="heading">
 <div>
@@ -766,9 +778,19 @@ for(const el of inputs) el.addEventListener('input',()=>{
   clearResult(el.closest('.sheet'));updateCount();save();
 });
 const navLabels=['السؤال ١','السؤال ٢','السؤال ٣','المقارنة','السؤال ٤','السؤال ٥','بطاقة الخروج'];
+const lessonParams=new URLSearchParams(location.search);
+const lessonSource=Number(lessonParams.get('slide'));
+const validSource=Number.isInteger(lessonSource)&&lessonSource>=1&&lessonSource<=15;
+const embeddedSlides=lessonParams.get('embed')==='slides' && window.self!==window.top;
+document.documentElement.classList.toggle('in-slides',embeddedSlides);
+document.documentElement.classList.toggle('from-deck',validSource&&!embeddedSlides);
 function activate(){
   const hash=location.hash.slice(1);
   const index=Math.max(0,sheets.findIndex(s=>s.id===hash));
+  const dest=validSource?lessonSource:[1,5,6,12,13,14,15][index];
+  byId('slidesLink').href='grade7-slides.html#'+dest;
+  byId('planLink').href='grade7-slides.html?view=plan#'+dest;
+  if(validSource)byId('slidesLink').textContent='العودة للشريحة '+number(dest);
   sheets.forEach((s,i)=>{
     s.hidden=i!==index;
     if(i===index)nav[i].setAttribute('aria-current','step');else nav[i].removeAttribute('aria-current');
