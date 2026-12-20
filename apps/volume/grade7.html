@@ -311,7 +311,7 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <div id="earlierWork" class="replay" hidden>عمليّتي السابقة <bdi id="earlierOp" dir="ltr"></bdi></div>
 <div class="cube-step" role="group" aria-labelledby="perLayerPrompt">
 <h3 id="perLayerPrompt"><b>١</b>كم مكعّبًا في طبقة واحدة؟</h3>
-<div class="cube-calc" dir="ltr">
+<div class="cube-calc" dir="rtl">
 <label class="field" dir="rtl"><span>مكعّبات الصفّ</span><input id="rowCubes" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="4" aria-label="عدد المكعّبات في الصفّ الواحد"></label>
 <span>×</span>
 <label class="field" dir="rtl"><span>عدد الصفوف</span><input id="rowCount" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="3" aria-label="عدد الصفوف في طبقة واحدة"></label>
@@ -320,7 +320,7 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 </div></div>
 <div class="cube-step" role="group" aria-labelledby="bothPrompt">
 <h3 id="bothPrompt"><b>٢</b>كم مكعّبًا في الطبقتين معًا؟</h3>
-<div class="cube-calc" dir="ltr">
+<div class="cube-calc" dir="rtl">
 <div class="field" dir="rtl"><span>ناتج الخطوة ١</span><output id="layerCopy" for="oneLayer" dir="ltr" aria-label="عدد مكعّبات الطبقة الواحدة من الخطوة الأولى" aria-live="polite">؟</output></div>
 <span>×</span>
 <label class="field" dir="rtl"><span>عدد الطبقات</span><input id="layerQty" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="2" aria-label="عدد الطبقات في البناء"></label>
@@ -423,7 +423,7 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <p>أرى <span class="blank" style="width:50px"></span> مربّعًا، وبقي في البناء <span class="blank" style="width:50px"></span> مكعّبًا.</p></div><div class="graphic"><div class="printed" data-model="intro"></div></div></section>
 <section class="stage  "><div><div class="flex"><h2>٢. أحسب ما تخفيه الطبقة العليا</h2><span class="hint">الشريحة ٥</span></div>
 <p>في كلّ صفّ ٤ مكعّبات، وفي كلّ طبقة ٣ صفوف. الطبقتان كاملتان.</p>
-<div class="layer-print"><div>كم مكعّبًا في طبقة واحدة؟ <bdi dir="ltr"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div><div>كم مكعّبًا في الطبقتين معًا؟ <bdi dir="ltr"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div></div>
+<div class="layer-print"><div>كم مكعّبًا في طبقة واحدة؟ <bdi dir="rtl"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div><div>كم مكعّبًا في الطبقتين معًا؟ <bdi dir="rtl"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div></div>
 <div class="ansline">كيف عرفتَ عدد مكعّبات الطبقة السفلى مع أنّك لا تراها كلّها؟</div></div><div class="graphic"><div class="printed" data-model="hidden"></div></div></section>
 <section class="stage  "><div><div class="flex"><h2>٣. هل اكتملت الطبقة الثالثة؟</h2><span class="hint">الشرائح ٦ إلى ١١</span></div>
 <p>فوق طبقتين مكعّب ذهبي. في الطبقة الكاملة صفّان من ٤ مكعّبات.</p>
@@ -823,7 +823,7 @@ function makeAnswers(){
         const factors=id==='oneLayer'?['rowCubes','rowCount']:['oneLayer','layerQty'];
         const [a,b,c]=[...factors,id].map(k=>value(k)||'……');
         const equation=add(p,'bdi','');
-        equation.dir='ltr';
+        equation.dir='rtl';
         equation.style.cssText='display:inline-flex;gap:5px';
         for(const token of [a,'×',b,'=',c])add(equation,'span',token);
       }else add(p,'span',value(id)?(byId(id).tagName==='SELECT'?selLabel(id):value(id)):'............................');
