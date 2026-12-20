@@ -96,6 +96,21 @@ input::placeholder,textarea::placeholder{color:#647a6b;font-weight:400}
 #buildNote{min-height:3.6em}
 #exit .drawing svg{height:174px}
 #q5 .drawing svg{height:254px}
+#q2 .experiment{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#q2 .cube-step h3{display:flex;align-items:center;gap:8px;font-size:1.03rem;margin-bottom:5px}
+.cube-step h3 b{background:#e1f0e8;color:#164d3e;border-radius:50%;min-width:26px;text-align:center;font-size:.92rem;line-height:26px}
+.cube-step+.cube-step{border-top:1px solid #d6e0d8;margin-top:15px;padding-top:13px}
+.cube-calc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:7px}
+.cube-calc .field{min-width:0;text-align:center;gap:4px}
+#q2 .cube-calc .field span{line-height:1.45;color:#3f5d51;font-size:.86rem;font-weight:550}
+.cube-calc>span{font-size:1.26rem;line-height:42px;font-weight:bold}
+.cube-calc input,.cube-calc output{padding:3px 2px;height:42px;font-size:1.18rem;font-weight:650;text-align:center}
+.cube-calc output{display:grid;place-content:center;background:#e4f2ea;color:#174e41;border-radius:6px}
+#q2 .cube-calc .field:last-child input:not([aria-invalid=true]){border:1.5px solid #377961}
+#q2 .replay{margin:0 0 12px}
+#q2 .explain>span{line-height:1.65}
+@media(max-width:680px){#q2 .experiment{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px),(min-width:681px) and (max-width:730px),(min-width:941px) and (max-width:1000px){.cube-calc{gap:4px}#q2 .cube-calc .field span{font-size:.79rem}}
 .subtask{border-top:1px dashed var(--edge);margin:20px 0 0;padding-top:16px}
 .subtask p{margin:0 0 10px}
 .checkbar{gap:18px}
@@ -199,6 +214,9 @@ h2{font-size:21px;font-weight:bold;line-height:1.5;color:#115f5e}
 .graphic{display:flex;justify-content:center;align-items:center}
 .graphic svg{width:150px;max-height:132px}
 .first svg{height:138px;max-height:138px}
+.layer-print{display:flex;gap:12px;justify-content:space-between;font-size:17px}
+.layer-print bdi{display:block;text-align:center;font-size:18px;line-height:1.45}
+.layer-print .blank{width:42px}
 .ansline{display:flex;align-items:flex-end;gap:8px;min-height:29px}
 .ansline:after{content:"";display:block;flex:1;border-bottom:1px dotted #57717e;margin-bottom:5px}
 .stage.wide{display:block}
@@ -285,16 +303,33 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 </article>
 
 <article class="sheet" id="q2" hidden>
-<header class="sheet-head"><div class="over">السؤال ٢ <span>/</span> الشريحة ٥</div><h2>أحسب ما تخفيه الطبقة العليا</h2><p>في كلّ صفّ ٤ مكعّبات، وفي كلّ طبقة ٣ صفوف. الطبقتان كاملتان.</p></header>
+<header class="sheet-head"><div class="over">السؤال ٢ <span>/</span> الشريحة ٥</div><h2>أحسب ما تخفيه الطبقة العليا</h2><p>يتكوّن البناء من طبقتين كاملتين. في كلّ طبقة ٣ صفوف، وفي كلّ صفّ ٤ مكعّبات. أكمل جملتَي الضرب.</p></header>
 <div class="experiment">
 <figure><div id="hiddenDrawing" class="drawing" data-model="hidden"></div><figcaption>طبقتان متطابقتان</figcaption>
 <button id="splitHidden" aria-pressed="false" class="minor">أفصل الطبقتين</button></figure>
 <div>
-<label class="field"><span>ما عمليّة الحساب التي استعملتها؟</span><input id="operation" dir="ltr" maxlength="75" placeholder="… × …"></label>
-<label class="field"><span>عدد المكعّبات في الطبقتين معًا</span><input id="hiddenTotal" inputmode="numeric" maxlength="7" data-match="24"></label>
-<label class="explain"><span>كيف حسبتُ المكعّبات التي لا أراها؟</span><textarea rows="2" maxlength="280" id="hiddenReason"></textarea></label>
+<div id="earlierWork" class="replay" hidden>عمليّتي السابقة <bdi id="earlierOp" dir="ltr"></bdi></div>
+<div class="cube-step" role="group" aria-labelledby="perLayerPrompt">
+<h3 id="perLayerPrompt"><b>١</b>كم مكعّبًا في طبقة واحدة؟</h3>
+<div class="cube-calc" dir="ltr">
+<label class="field" dir="rtl"><span>مكعّبات الصفّ</span><input id="rowCubes" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="4" aria-label="عدد المكعّبات في الصفّ الواحد"></label>
+<span>×</span>
+<label class="field" dir="rtl"><span>عدد الصفوف</span><input id="rowCount" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="3" aria-label="عدد الصفوف في طبقة واحدة"></label>
+<span>=</span>
+<label class="field" dir="rtl"><span>مكعّبات الطبقة</span><input id="oneLayer" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="12" aria-label="عدد المكعّبات في طبقة واحدة"></label>
 </div></div>
-<div data-controls></div><p class="hint" hidden>افصل الطبقتين وحدّد صفًّا كاملًا في السفلى. كم مرّة يتكرّر هذا الصفّ في الطبقة؟</p><p class="feedback" role="status"></p>
+<div class="cube-step" role="group" aria-labelledby="bothPrompt">
+<h3 id="bothPrompt"><b>٢</b>كم مكعّبًا في الطبقتين معًا؟</h3>
+<div class="cube-calc" dir="ltr">
+<div class="field" dir="rtl"><span>ناتج الخطوة ١</span><output id="layerCopy" for="oneLayer" dir="ltr" aria-label="عدد مكعّبات الطبقة الواحدة من الخطوة الأولى" aria-live="polite">؟</output></div>
+<span>×</span>
+<label class="field" dir="rtl"><span>عدد الطبقات</span><input id="layerQty" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="2" aria-label="عدد الطبقات في البناء"></label>
+<span>=</span>
+<label class="field" dir="rtl"><span>المجموع</span><input id="hiddenTotal" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="24" aria-label="عدد المكعّبات في الطبقتين معًا"></label>
+</div></div>
+<label class="explain"><span>كيف عرفتَ عدد مكعّبات الطبقة السفلى مع أنّك لا تراها كلّها؟</span><textarea rows="2" maxlength="280" id="hiddenReason"></textarea></label>
+</div></div>
+<div data-controls></div><p class="hint" hidden>اضغط «أفصل الطبقتين». قارن عدد الصفوف في كلّ طبقة وعدد المكعّبات في كلّ صفّ. كيف تستفيد من ناتج الخطوة الأولى؟</p><p class="feedback" role="status"></p>
 </article>
 
 <article class="sheet" id="q3" hidden>
@@ -366,7 +401,7 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <div class="teacherbody"><p>يعرض كلّ سؤال رقم الشريحة الموافقة له. يكتب كلّ طالب توقّعه وطريقته قبل المناقشة. تأكّد من تثبيت التوقّع في أوّل سؤال قبل رفع الطبقة.</p>
 <table><thead><tr><th>الشرائح</th><th>الوقت</th><th>ما ألاحظه في عمل الطالب</th></tr></thead><tbody>
 <tr><th>١ إلى ٤</th><td>٤ د و٤٥ ث</td><td>يميّز بين مربّعات الأوجه الظاهرة والمكعّبات الباقية بعد رفع الطبقة.</td></tr>
-<tr><th>٥</th><td>د و٣٠ ث</td><td>يشرح أين حسب مكعّبات الطبقة السفلى.</td></tr>
+<tr><th>٥</th><td>د و٣٠ ث</td><td>يحسب عدد مكعّبات طبقة واحدة، ثم يفسّر كيف عرف عدد مكعّبات الطبقة السفلى.</td></tr>
 <tr><th>٦ إلى ١١</th><td>٧ د و١٠ ث</td><td>يميّز بين المكتمل والناقص ويبرّر اختياره لوحدتَي القياس.</td></tr>
 <tr><th>١٢</th><td>د و١٠ ث</td><td>يقارن شفهيًّا بين البناءين بعد الإكمال.</td></tr>
 <tr><th>١٣</th><td>٢ د و٢٥ ث</td><td>يسجّل توقّعه قبل الحساب ويقارن السعتين.</td></tr>
@@ -388,8 +423,8 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <p>أرى <span class="blank" style="width:50px"></span> مربّعًا، وبقي في البناء <span class="blank" style="width:50px"></span> مكعّبًا.</p></div><div class="graphic"><div class="printed" data-model="intro"></div></div></section>
 <section class="stage  "><div><div class="flex"><h2>٢. أحسب ما تخفيه الطبقة العليا</h2><span class="hint">الشريحة ٥</span></div>
 <p>في كلّ صفّ ٤ مكعّبات، وفي كلّ طبقة ٣ صفوف. الطبقتان كاملتان.</p>
-<div class="ansline">ما عمليّة الحساب التي تعطيني عدد المكعّبات في البناء؟</div>
-<div class="ansline">كيف حسبتُ المكعّبات التي لا أراها؟</div></div><div class="graphic"><div class="printed" data-model="hidden"></div></div></section>
+<div class="layer-print"><div>كم مكعّبًا في طبقة واحدة؟ <bdi dir="ltr"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div><div>كم مكعّبًا في الطبقتين معًا؟ <bdi dir="ltr"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div></div>
+<div class="ansline">كيف عرفتَ عدد مكعّبات الطبقة السفلى مع أنّك لا تراها كلّها؟</div></div><div class="graphic"><div class="printed" data-model="hidden"></div></div></section>
 <section class="stage  "><div><div class="flex"><h2>٣. هل اكتملت الطبقة الثالثة؟</h2><span class="hint">الشرائح ٦ إلى ١١</span></div>
 <p>فوق طبقتين مكعّب ذهبي. في الطبقة الكاملة صفّان من ٤ مكعّبات.</p>
 <p>عدد المكعّبات الآن <span class="blank" style="width:40px"></span> وأحتاج إلى <span class="blank" style="width:40px"></span> أخرى لإكمال الطبقة الثالثة.</p>
@@ -576,12 +611,17 @@ for(const element of all('[data-model]')) draw(element, Number(element.dataset.i
 
 function save(){
   const answers=Object.fromEntries(inputs.map(e=>[e.id,e.value]));
+  if(!byId('earlierWork').hidden)answers.operation=byId('earlierOp').textContent;
   try{sessionStorage.setItem(storageKey,JSON.stringify({answers,progress}));}catch{saveFail();}
 }
 function restore(){
   try{
     const state=JSON.parse(sessionStorage.getItem(storageKey)||'null');
     if(!state) return;
+    if(typeof state.answers?.operation==='string' && state.answers.operation.trim()){
+      byId('earlierOp').textContent=state.answers.operation;
+      byId('earlierWork').hidden=false;
+    }
     for(const e of inputs) if(typeof state.answers?.[e.id]==='string')e.value=state.answers[e.id];
     progress.guess=!!(state.progress?.guess && validNumber(value('guess')) && written(value('strategy')));
     progress.box=!!(state.progress?.box && value('beforeBox'));
@@ -646,6 +686,11 @@ function toggleModel(button,id,a,b,after){
   };
 }
 toggleModel('splitHidden','hiddenDrawing','أفصل الطبقتين','أضمّ الطبقتين');
+function copyLayerCount(){
+  const count=value('oneLayer');
+  byId('layerCopy').textContent=count||'؟';
+}
+byId('oneLayer').addEventListener('input',copyLayerCount);
 toggleModel('centerBtn','centerDrawing','أُخرج مكعّب الوسط','أعيد مكعّب الوسط',on=>{
   byId('centerCaption').textContent=on?'هل تغيّر عدد المكعّبات في الطبقتين الأخريين؟':'مكعّب الوسط في الطبقة الوسطى';
 });
@@ -697,7 +742,9 @@ function check(s){
   }
   const rethink={
     q1:'هل فرّقت بين مربّعات الأوجه الثلاثة ومكعّبات الطبقتين المتبقّيتين؟',
-    q2:'احسب عدد مكعّبات صفّ كامل، ثم طبقة كاملة، ثم الطبقتين.',
+    q2:incorrect.some(e=>['rowCount','rowCubes','oneLayer'].includes(e.id))
+      ? 'ابدأ بطبقة واحدة. اضرب عدد المكعّبات في الصفّ بعدد الصفوف في تلك الطبقة.'
+      : 'حسبتَ مكعّبات طبقة واحدة. كم طبقة مثلها في البناء؟ اضرب ناتجك الأوّل في عدد الطبقات.',
     q3:incorrect.some(e=>e.matches('select'))?'فكّر في وحدة تغطية السطح ووحدة ملء الحيّز.':'عُد إلى البناء قبل الإضافة. احسب المكعّب الذهبيّ مرّة واحدة فقط.',
     q4:'استعمل الأبعاد الداخليّة، وتذكّر أنّ عرض العلبة أ يساوي اثنين ونصفًا.',
     exit:'تحقّق من حجم طبقة واحدة ووحدته، ثم قارن حجمها بحجم الصندوق.'
@@ -707,7 +754,7 @@ function check(s){
   }
   const success={
     q1:'العددان بعد الرفع صحيحان. احتفظنا بتوقّعك الأوّل للسؤال ٥.',
-    q2:'العدد الكلّي صحيح. اشرح لمعلّمك كيف تمثّل عمليّتك مكعّبات الطبقة المخفيّة.',
+    q2:'أحسنت! في كلّ طبقة ١٢ مكعّبًا، وفي الطبقتين معًا ٢٤ مكعّبًا. ناقش مع معلّمك كيف عرفتَ عدد مكعّبات الطبقة السفلى.',
     q3:'أحسنت في حساب العددين واختيار وحدتَي القياس. ناقش مع معلّمك سبب اختلاف الارتفاع بين الأركان.',
     q4:'حسبت السعتين والفرق بينهما بصورة صحيحة. '+(value('beforeBox')===value('afterBox')?'ما الذي أيّد توقّعك الأوّل؟':'ما الذي غيّر توقّعك الأوّل؟'),
     q5:'سجّلتَ تفسيرك. راجعه مع معلّمك. هل حدّدت طبقة مكعّب الوسط وبيّنت لماذا لا يتكرّر عدّه؟',
@@ -752,7 +799,7 @@ byId('reset').onclick=()=>{
 };
 const groups=[
   [['guess','توقّعي الأوّل'],['strategy','طريقة العدّ'],['squares','مربّعات الأوجه الظاهرة بعد الرفع'],['remaining','المكعّبات الباقية']],
-  [['operation','عمليّة الحساب'],['hiddenTotal','عدد المكعّبات'],['hiddenReason','كيف حسبتُ المخفيّ؟']],
+  [['oneLayer','عدد المكعّبات في طبقة واحدة'],['hiddenTotal','عدد المكعّبات في الطبقتين معًا'],['hiddenReason','كيف عرفتُ عدد مكعّبات الطبقة السفلى؟']],
   [['now','عدد المكعّبات في البناء الأصليّ'],['missing','عدد المكعّبات الناقصة'],['corner','سبب عدم كفاية قياس الركن'],['areaUnit','وحدة مساحة القاعدة'],['volumeUnit','وحدة حجم الطبقة']],
   [['beforeBox','توقّعي قبل الحساب'],['capA','سعة أ (سم³)'],['capB','سعة ب (سم³)'],['afterBox','العلبة الأكبر سعةً'],['difference','الفرق (سم³)']],
   [['middleReason','كيف حسبتُ مكعّب الوسط مرّة واحدة؟']],
@@ -772,14 +819,22 @@ function makeAnswers(){
     for(const [id,label] of group){
       const p=add(part,'p','');
       add(p,'b',label+'    ');
-      add(p,'span',value(id)?(byId(id).tagName==='SELECT'?selLabel(id):value(id)):'............................');
+      if(id==='oneLayer'||id==='hiddenTotal'){
+        const factors=id==='oneLayer'?['rowCubes','rowCount']:['oneLayer','layerQty'];
+        const [a,b,c]=[...factors,id].map(k=>value(k)||'……');
+        const equation=add(p,'bdi','');
+        equation.dir='ltr';
+        equation.style.cssText='display:inline-flex;gap:5px';
+        for(const token of [a,'×',b,'=',c])add(equation,'span',token);
+      }else add(p,'span',value(id)?(byId(id).tagName==='SELECT'?selLabel(id):value(id)):'............................');
     }
   });
 }
 byId('blankPrint').onclick=()=>{document.body.classList.remove('filled');window.print();};
 byId('printAnswers').onclick=()=>{makeAnswers();document.body.classList.add('filled');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('filled'));
-restore();syncFirst();syncBox();updateCount();activate();
+restore();copyLayerCount();syncFirst();syncBox();updateCount();activate();
 
 </script>
 </body></html>
+
