@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#163e34">
-<meta name="description" content="ورقة تفاعلية للصف السابع. ارفع طبقة، وأكمل بناءً من مكعّبات الوحدة، وقارن سعة علبتين، ثم فسّر حسابك في بطاقة الخروج.">
+<meta name="description" content="ورقة تفاعلية للصف السابع. قارن طبقات المجسّمات، واستنتج قانون حجم متوازي المستطيلات، ثم طبّقه وفسّر حسابك.">
 <title>الحجوم للصف السابع | مختبر تطبيقات الرياضيات</title>
 <style>
 @media screen {
@@ -115,7 +115,54 @@ input::placeholder,textarea::placeholder{color:#647a6b;font-weight:400}
 .subtask p{margin:0 0 10px}
 .subtask[aria-current="step"]{border-top-color:transparent;border-radius:10px;background:#fff8e6;box-shadow:inset -4px 0 #b87e18;padding:14px}
 .subtask h3{line-height:1.65}
-#layer9{scroll-margin-bottom:18px}
+#q3 .subtask{scroll-margin-block:14px}
+#q3 input,#q3 select,#q3 textarea{scroll-margin-block:115px}
+#q3Live:empty{display:none}
+#q3Live:not(:empty){margin:7px 0;background:#fff2d3;padding:7px 12px;border-radius:6px;font-size:.93rem}
+#q3 .local-check{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+#q3 .local-check p{margin:0;flex:1 1 190px;color:#7c3417;font-weight:600;font-size:.92rem}
+#q3 .local-check p.ok{color:#1b634e}
+#q3 .local-check p:empty{display:none}
+#q3 .compare{gap:12px;align-items:stretch}
+#q3 .specimen{min-width:0;border-color:#bdcfc3;background:#fff;padding:9px 12px 13px}
+#q3 .specimen h4{text-align:center;font-size:1.03rem;margin:0 0 4px}
+#q3 .specimen svg{height:clamp(138px,18vw,178px);margin:0 auto 4px}
+.layer-fields{display:flex;justify-content:center;align-items:flex-end;gap:3px;direction:rtl}
+#q3 .layer-fields .field{flex:1 1 0;min-width:0;max-width:80px;text-align:center;gap:2px;margin:0}
+#q3 .layer-fields .field span{font-size:.92rem}
+#q3 .layer-fields input,#q3 .solid-volume input{min-width:0;text-align:center;padding:5px 1px;height:41px}
+#q3 .layer-fields b{line-height:41px;font-size:1.07rem;color:#395e50}
+#q3 .solid-volume{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;margin:10px 0 0}
+#q3 .solid-volume input{width:83px;border:1.5px solid #377961}
+#q3 .solid-volume input[aria-invalid=true]{border-color:#a5462c}
+#q3 .focus-tip{font-size:.86rem;color:var(--muted);margin:6px 0 0}
+#q3 .specimen svg[data-isolated] g[hidden]{display:none}
+#q3 .layer-fields .field:focus-within span{color:#814703;text-decoration:underline;text-underline-offset:2px}
+#q3 .specimen .layer-name{font-weight:650}
+#q3 h3 .slide-step{display:block;color:var(--muted);font-size:.82rem}
+#q3 .subtask .given{margin-bottom:7px}
+#q3 .subtask .given bdi{white-space:nowrap}
+#q3 .explain textarea{min-height:62px}
+#q3 .subtask .explain{margin-top:9px}
+#q3 .rule-line{gap:7px}
+#q3 .rule-line input{min-width:0;font-weight:500}
+#q3 .rule-line input,#q3 textarea{font-size:16px}
+#q3 .subtask[aria-current=step]:focus{outline:none}
+#compare .animal-prompt{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}
+#compare .animal-prompt p{margin:7px 0}
+#compare .animal-prompt a{display:inline-block;padding:4px 0;font-weight:650;text-underline-offset:4px}
+@media(max-width:700px){
+ #q3 .compare{grid-template-columns:minmax(0,1fr)}
+ #q3 .specimen svg{height:153px}
+ #q3 .subtask[aria-current=step]{padding:12px}
+}
+@media(max-width:420px){
+ #q3 .specimen{padding:8px}
+ #q3 .layer-fields .field span{font-size:.81rem}
+ #q3 .layer-fields b{font-size:.96rem}
+ #q3 .local-check{gap:6px 9px}
+ #q3 .subtask[aria-current=step]{padding:10px}
+}
 .from-deck .subtask{scroll-margin-top:82px}
 .checkbar{gap:18px}
 .feedback:not(:empty),.hint:not([hidden]){padding:12px 15px;font-size:.96em}
@@ -239,6 +286,34 @@ th{background:#e4f3f2;font-size:16px;color:#11514e}
 footer{padding-top:9px;color:#486475;font-size:14px}
 #app{display:none!important}
 body:not(.filled) #paper,body.filled #responses{display:block!important}
+#paper .student{width:210mm;padding:10mm 13mm 8mm}
+#paper .student+.student{break-before:page}
+#paper .stage,#paper .exit,#paper .paper-figs,.keep-block{break-inside:avoid}
+#paper .stage{padding:13px 0}
+#paper .lead .stage{padding:18px 0}
+#paper .lead .graphic svg{height:150px;max-height:150px}
+#paper .lead .ansline{min-height:35px}
+#paper .paper-figs{display:flex;gap:14px;margin:10px 0 13px}
+#paper .paper-figs figure{flex:1;min-width:0;margin:0;text-align:center;border:1px solid #a5beba;padding:8px 10px}
+#paper .paper-figs svg{height:160px;width:100%;display:block;margin:5px auto}
+#paper figcaption{font-size:19px;color:#115f5e;font-weight:bold}
+#paper .paper-figs p{font-size:16px}
+#paper .paper-figs .blank{min-width:33px}
+#paper .formula-blank{display:flex;justify-content:center;gap:6px;align-items:center;margin:6px auto 2px;font-size:18px;direction:rtl}
+#paper .formula-blank .blank{width:36px}
+#paper .print-pair{display:flex;align-items:center;justify-content:center;gap:30px;margin:7px auto}
+#paper .print-pair svg{height:100px}
+#paper .print-pair figure{margin:0;text-align:center}
+#paper .print-pair figcaption{font-size:16px}
+#paper .compact .stage{padding:9px 0}
+#paper .stage p,#paper .exit p{margin:5px 0}
+#paper .hint{white-space:nowrap}
+#paper .second .ansline{min-height:30px}
+#paper .answer-area{min-height:36px}
+#paper .paper-num{white-space:nowrap}
+#responses section:nth-of-type(3){break-inside:auto}
+#responses section p{break-inside:avoid}
+#responses section h2{break-after:avoid}
 #responses{padding:10mm 13mm;width:210mm;max-width:100%;font-size:15px;line-height:1.4;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #responses h1{font-size:23px;margin:0 0 2mm}
 #responses h2{font-size:18px;margin:4px 0;color:#0a564b}
@@ -275,7 +350,7 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <div>
 <div class="over">الهندسة والقياس <span>/</span> الصف السابع الأساسي</div>
 <h1 id="heading">الحجوم</h1>
-<p>كيف أعدّ المكعّبات المخفيّة؟</p>
+<p>من عدّ المكعّبات إلى استنتاج قانون الحجم</p>
 <div class="hero-actions"><a class="solid" id="begin" href="#q1">أبدأ بالسؤال الأوّل <b aria-hidden="true">←</b></a><button class="download" id="blankPrint">طباعة ورقة فارغة</button></div>
 </div>
 <div class="diagram" data-model="hero"></div>
@@ -287,7 +362,7 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <div class="stage-list">
 <a class="stage-link" href="#q1"><span>١</span>توقّعي الأوّل</a>
 <a class="stage-link" href="#q2"><span>٢</span>المكعّبات المخفيّة</a>
-<a class="stage-link" href="#q3"><span>٣</span>الطبقة الثالثة</a>
+<a class="stage-link" href="#q3"><span>٣</span>الطبقات وقانون الحجم</a>
 <a class="stage-link" href="#compare"><span>⇄</span>مقارنة شفهيّة</a>
 <a class="stage-link" href="#q4"><span>٤</span>سعة العلبتين</a>
 <a class="stage-link" href="#q5"><span>٥</span>أراجع توقّعي</a>
@@ -349,25 +424,53 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 </article>
 
 <article class="sheet" id="q3" hidden>
-<header class="sheet-head"><div class="over">السؤال ٣ <span>/</span> الشرائح ٦ إلى ١١</div><h2>هل اكتملت الطبقة الثالثة؟</h2><p>فوق طبقتين كاملتين مكعّب ذهبيّ واحد. في كلّ طبقة كاملة صفّان، في كلّ صفّ ٤ مكعّبات.</p></header>
+<header class="sheet-head"><div class="over">السؤال ٣ <span>/</span> الشرائح ٦ إلى ١١</div><h2>كيف أستنتج قانون الحجم من الطبقات؟</h2><p>فوق طبقتين كاملتين مكعّب ذهبيّ واحد. في كلّ طبقة كاملة صفّان، في كلّ صفّ ٤ مكعّبات.</p></header>
 <div class="experiment">
 <figure><div id="buildDrawing" class="drawing" data-model="build" data-initial="1"></div><figcaption aria-live="polite" id="buildCaption">البناء الأصليّ قبل الإكمال</figcaption>
 <div class="tools"><button class="minor" id="addCube">أضيف مكعّبًا</button><button class="minor" id="removeCube" disabled>أتراجع</button><button class="textbtn" id="resetBuild" hidden>أعيد البناء الأصليّ</button></div></figure>
-<div><h3>أسجّل العددين قبل إضافة أيّ مكعّب</h3>
+<div><h3>هل اكتملت الطبقة الثالثة؟</h3><p>أسجّل العددين قبل إضافة أيّ مكعّب.</p>
 <label class="field"><span>عدد المكعّبات مع المكعّب الذهبيّ الأوّل</span><input id="now" inputmode="numeric" maxlength="7" data-match="17"></label>
 <label class="field"><span>كم مكعّبًا أحتاج لإكمال الطبقة الثالثة؟</span><input id="missing" inputmode="numeric" maxlength="7" data-match="7"></label>
 <p class="caption" role="status" id="buildNote">بعد التسجيل، أضيف مكعّبات إلى الرسم لأختبر توقّعي.</p></div>
 </div>
-<section class="subtask" id="layer9" aria-labelledby="task9"><h3 id="task9">الشريحة ٩ · هل الطبقة الثالثة كاملة؟</h3>
 <label class="explain"><span>في البناء الأصليّ، لماذا لا يكفي قياس الارتفاع عند الركن الذهبيّ؟</span><textarea rows="2" maxlength="280" id="corner"></textarea></label>
+<div class="local-check"><button type="button" class="minor" id="checkStart">أتحقّق من العددين</button><p id="checkStartReply" role="status"></p></div>
+<p id="q3Live" role="status"></p>
+<section class="subtask" id="layer9" tabindex="-1" aria-labelledby="task9">
+<h3 id="task9"><span class="slide-step">الشريحة ٩</span>متى تتكرّر الطبقة نفسها؟</h3>
+<p>حجم كلّ مكعّب ١ سم³. أعدّ المكعّبات في كلّ طبقة من أسفل إلى أعلى، ثم أحسب حجم كلّ مجسّم.</p>
+<div class="compare">
+<section class="specimen" aria-labelledby="prismName">
+<h4 id="prismName">متوازي المستطيلات</h4>
+<svg class="figure-count" viewBox="-36 -42 88 86" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ثلاثة مكعبات في كل صف وصفّان في كل من طبقتين"><g stroke="#285c50" stroke-width="1.05" stroke-linejoin="round"><polygon points="-32,16 16,40 16,2 -32,-22" fill="#75b8a4"/><polygon points="48,24 16,40 16,2 48,-14" fill="#4f927e"/><polygon points="0,-38 48,-14 16,2 -32,-22" fill="#b9e0d1"/><polyline points="16,-30 -16,-14" fill="none"/><polyline points="-16,-14 -16,24" fill="none"/><polyline points="32,-22 0,-6" fill="none"/><polyline points="0,-6 0,32" fill="none"/><polyline points="-16,-30 32,-6" fill="none"/><polyline points="32,-6 32,32" fill="none"/><polyline points="-32,-3 16,21" fill="none"/><polyline points="16,21 48,5" fill="none"/></g></svg>
+<div class="layer-fields" role="group" aria-label="أعداد المكعّبات من أسفل إلى أعلى في متوازي المستطيلات"><label class="field"><span>الأولى</span><input id="prismL1" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="6" aria-label="عدد مكعّبات الطبقة الأولى من أسفل في متوازي المستطيلات"></label><b aria-hidden="true">+</b><label class="field"><span>الثانية</span><input id="prismL2" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="6" aria-label="عدد مكعّبات الطبقة الثانية من أسفل في متوازي المستطيلات"></label></div>
+<label class="field solid-volume"><span>الحجم (سم³)</span><input id="prismVolume" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="12" aria-label="حجم متوازي المستطيلات بالسنتيمتر المكعّب"></label>
 </section>
-<section class="subtask" id="layer10" aria-labelledby="task10"><h3 id="task10">الشريحة ١٠ · مساحة القاعدة وحجم الطبقة</h3><p>طول حرف المكعّب الواحد ١ سم. أختار وحدة القياس المناسبة لكلّ خانة.</p>
+<section class="specimen" aria-labelledby="stairsName">
+<h4 id="stairsName">المجسّم المدرّج</h4>
+<svg class="figure-steps" viewBox="-69 -57 138 126" preserveAspectRatio="xMidYMid meet" role="img" aria-label="أربع طبقات مربعة ممتلئة، تتناقص أطوال أضلاعها من أربعة مكعبات إلى مكعب واحد"><g stroke="#426f60" stroke-width="1.05" stroke-linejoin="round"><polygon points="-64,32 0,64 0,45 -64,13" fill="#cee4d9"/><polygon points="64,32 0,64 0,45 64,13" fill="#a8cbbc"/><polygon points="0,-19 64,13 0,45 -64,13" fill="#ecf4ee"/><polyline points="16,-11 -48,21" fill="none"/><polyline points="-48,21 -48,40" fill="none"/><polyline points="32,-3 -32,29" fill="none"/><polyline points="-32,29 -32,48" fill="none"/><polyline points="48,5 -16,37" fill="none"/><polyline points="-16,37 -16,56" fill="none"/><polyline points="-16,-11 48,21" fill="none"/><polyline points="48,21 48,40" fill="none"/><polyline points="-32,-3 32,29" fill="none"/><polyline points="32,29 32,48" fill="none"/><polyline points="-48,5 16,37" fill="none"/><polyline points="16,37 16,56" fill="none"/></g><g stroke="#285c50" stroke-width="1.05" stroke-linejoin="round"><polygon points="-48,13 0,37 0,18 -48,-6" fill="#75b8a4"/><polygon points="48,13 0,37 0,18 48,-6" fill="#4f927e"/><polygon points="0,-30 48,-6 0,18 -48,-6" fill="#b9e0d1"/><polyline points="16,-22 -32,2" fill="none"/><polyline points="-32,2 -32,21" fill="none"/><polyline points="32,-14 -16,10" fill="none"/><polyline points="-16,10 -16,29" fill="none"/><polyline points="-16,-22 32,2" fill="none"/><polyline points="32,2 32,21" fill="none"/><polyline points="-32,-14 16,10" fill="none"/><polyline points="16,10 16,29" fill="none"/></g><g stroke="#805e2c" stroke-width="1.05" stroke-linejoin="round"><polygon points="-32,-6 0,10 0,-9 -32,-25" fill="#e8b963"/><polygon points="32,-6 0,10 0,-9 32,-25" fill="#c69343"/><polygon points="0,-41 32,-25 0,-9 -32,-25" fill="#f4d694"/><polyline points="16,-33 -16,-17" fill="none"/><polyline points="-16,-17 -16,2" fill="none"/><polyline points="-16,-33 16,-17" fill="none"/><polyline points="16,-17 16,2" fill="none"/></g><g stroke="#426f60" stroke-width="1.05" stroke-linejoin="round"><polygon points="-16,-25 0,-17 0,-36 -16,-44" fill="#cee4d9"/><polygon points="16,-25 0,-17 0,-36 16,-44" fill="#a8cbbc"/><polygon points="0,-52 16,-44 0,-36 -16,-44" fill="#ecf4ee"/></g></svg>
+<div class="layer-fields" role="group" aria-label="أعداد المكعّبات من أسفل إلى أعلى في المجسّم المدرّج"><label class="field"><span>الأولى</span><input id="stairsL1" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="16" aria-label="عدد مكعّبات الطبقة الأولى من أسفل في المجسّم المدرّج"></label><b aria-hidden="true">+</b><label class="field"><span>الثانية</span><input id="stairsL2" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="9" aria-label="عدد مكعّبات الطبقة الثانية من أسفل في المجسّم المدرّج"></label><b aria-hidden="true">+</b><label class="field"><span>الثالثة</span><input id="stairsL3" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="4" aria-label="عدد مكعّبات الطبقة الثالثة من أسفل في المجسّم المدرّج"></label><b aria-hidden="true">+</b><label class="field"><span>الرابعة</span><input id="stairsL4" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="1" aria-label="عدد مكعّبات الطبقة الرابعة من أسفل في المجسّم المدرّج"></label></div>
+<label class="field solid-volume"><span>الحجم (سم³)</span><input id="stairsVolume" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" data-match="30" aria-label="حجم المجسّم المدرّج بالسنتيمتر المكعّب"></label>
+</section>
+</div>
+<p class="focus-tip" id="layerTip">لرؤية طبقة من المدرّج وحدها، اختر خانتها. انقر خارجها لعرض المجسّم كاملًا.</p>
+<div class="local-check"><button type="button" class="minor" id="checkPairs">أتحقّق من الطبقات والحجمين</button><p id="checkPairsReply" role="status"></p></div>
+<label class="explain"><span>لماذا لا نحسب حجم المدرّج بضرب ١٦ في ٤؟ ما الذي يمثّله الناتج ٦٤ سم³؟</span><textarea id="stairsReason" rows="2" maxlength="280"></textarea></label>
+</section>
+<section class="subtask" id="layer10" tabindex="-1" aria-labelledby="task10"><h3 id="task10"><span class="slide-step">الشريحة ١٠</span>مساحة القاعدة وحجم الطبقة</h3><p>أعود إلى البناء ذي المكعّب الذهبيّ بعد إكماله. طول حرف المكعّب الواحد ١ سم. أختار وحدة القياس المناسبة لكلّ خانة.</p>
 <div class="fields">
 <label class="field"><span>مساحة القاعدة تساوي ٨</span><select id="areaUnit" data-match="cm2" data-units></select></label>
 <label class="field"><span>حجم طبقة كاملة يساوي ٨</span><select id="volumeUnit" data-match="cm3" data-units></select></label>
 </div>
+<div class="local-check"><button type="button" class="minor" id="checkUnits">أتحقّق من الوحدتين</button><p id="checkUnitsReply" role="status"></p></div>
 </section>
-<div data-controls></div><p class="hint" hidden>قارن ارتفاع الركن الذهبيّ بارتفاع الركن المقابل. فكّر في الفرق بين تغطية قاعدة وملء طبقة.</p><p class="feedback" role="status"></p>
+<section class="subtask" id="layer11" tabindex="-1" aria-labelledby="task11">
+<h3 id="task11"><span class="slide-step">الشريحة ١١</span>كيف أحسب حجم أيّ متوازي مستطيلات؟</h3>
+<p class="given">بعد الإكمال، في كلّ طبقة ٨ مكعّبات. لدينا ٣ طبقات متطابقة سُمك كلّ منها ١ سم.</p>
+<label class="field rule-line"><span>أكتب قانون حجم متوازي المستطيلات بكلماتي.</span><input id="volumeRule" maxlength="160" dir="rtl" autocomplete="off" placeholder="حجم متوازي المستطيلات يساوي…"></label>
+<label class="explain"><span>ماذا تمثّل مساحة القاعدة؟ وماذا يمثّل الارتفاع؟ لماذا نضربهما؟</span><textarea rows="3" maxlength="340" id="ruleReason"></textarea></label>
+</section>
+<div data-controls></div><p class="hint" hidden>في المدرّج، قارن عدد المكعّبات في كلّ طبقة بعددها في القاعدة. وفي متوازي المستطيلات، كم مكعّبًا يغطي مربّعًا واحدًا من القاعدة؟ كم مرّة تتكرّر الطبقة نفسها؟</p><p class="feedback" role="status"></p>
 </article>
 
 <article class="sheet" id="compare" hidden>
@@ -376,6 +479,9 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <figure><div class="drawing" data-model="build" data-initial="8"></div><figcaption>٣ طبقات، في كلّ منها ٨ مكعّبات</figcaption></figure></div>
 <h3>أصف كلّ بناء بجملة ضرب. ماذا يحدث إن أدرتُ البناء الأوّل؟</h3>
 <details class="replay"><summary>أقارن بعد المناقشة</summary><p>في البناء الأوّل <bdi dir="ltr">١٢ × ٢ = ٢٤</bdi> مكعّبًا. وفي الثاني <bdi dir="ltr">٨ × ٣ = ٢٤</bdi> مكعّبًا. عند التدوير يتبادل العرض والارتفاع دوريهما ويبقى عدد المكعّبات ثابتًا.</p></details>
+<section class="animal-prompt"><h3>هل يكفي تساوي الحجمين لنقل الزرافة واقفةً؟</h3>
+<p>أشاهد المقطع وأتوقّف عند <bdi dir="ltr">٩:١١</bdi>. أبقي كلّ صندوق على قاعدته كما في المقطع. أيّ الصندوقين أختار؟ وأيّ بُعد حسم اختياري؟</p>
+<a href="grade7-slides.html?view=animals#12" id="animalsVideo" target="_blank" rel="noopener">أشاهد مقطع نقل الحيوانات من <bdi dir="ltr">٩:٠٠</bdi> في نافذة جديدة</a></section>
 </article>
 
 <article class="sheet" id="q4" hidden>
@@ -401,11 +507,11 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 </article>
 
 <article class="sheet" id="exit" hidden>
-<header class="sheet-head"><div class="over">الشريحة ١٥ <span>/</span> أجيب بمفردي</div><h2>بطاقة الخروج</h2><p>صندوق على شكل متوازي مستطيلات، مساحة قاعدته ١٠ سم² وحجمه ٣٠ سم³. سُمك كلّ طبقة ١ سم.</p></header>
+<header class="sheet-head"><div class="over">الشريحة ١٥ <span>/</span> أجيب بمفردي <span>/</span> ٥ علامات</div><h2>بطاقة الخروج</h2><p>صندوق على شكل متوازي مستطيلات، مساحة قاعدته ١٠ سم² وحجمه ٣٠ سم³. سُمك كلّ طبقة ١ سم.</p></header>
 <div class="experiment"><figure><div class="drawing" data-model="base"></div><figcaption>طبقة واحدة بسُمك ١ سم</figcaption></figure>
 <div><div class="fields"><label class="field"><span>حجم طبقة واحدة</span><input inputmode="decimal" id="layerVolume" data-match="10" maxlength="7"></label><label class="field"><span>وحدة الحجم</span><select id="layerUnit" data-match="cm3" data-units></select></label></div>
 <label class="field"><span>عدد الطبقات التي تملأ الصندوق</span><input inputmode="numeric" id="layerCount" data-match="3" maxlength="7"></label>
-<label class="explain"><span>عرفتُ عدد الطبقات لأنّ…</span><textarea id="exitReason" rows="3" maxlength="280"></textarea></label></div></div>
+<label class="explain"><span>كيف عرفتَ عدد الطبقات؟ ولماذا نضرب مساحة القاعدة في الارتفاع؟</span><textarea id="exitReason" rows="3" maxlength="280"></textarea></label></div></div>
 <div data-controls></div><p class="feedback" role="status"></p>
 </article>
 <nav class="pager" aria-label="الانتقال بين الأنشطة"><a id="prev">السابق</a><a id="next">التالي</a></nav>
@@ -420,22 +526,22 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <table><thead><tr><th>الشرائح</th><th>الوقت</th><th>ما ألاحظه في عمل الطالب</th></tr></thead><tbody>
 <tr><th>١ إلى ٤</th><td>٤ د و٤٥ ث</td><td>يميّز بين مربّعات الأوجه الظاهرة والمكعّبات الباقية بعد رفع الطبقة.</td></tr>
 <tr><th>٥</th><td>د و٣٠ ث</td><td>يحسب عدد مكعّبات طبقة واحدة، ثم يفسّر كيف عرف عدد مكعّبات الطبقة السفلى.</td></tr>
-<tr><th>٦ إلى ١١</th><td>٧ د و١٠ ث</td><td>يميّز بين المكتمل والناقص ويبرّر اختياره لوحدتَي القياس.</td></tr>
-<tr><th>١٢</th><td>د و١٠ ث</td><td>يقارن شفهيًّا بين البناءين بعد الإكمال.</td></tr>
+<tr><th>٦ إلى ١١</th><td>٧ د و١٠ ث</td><td>يعدّ طبقات المدرّج ويبيّن خطأ تكرار الطبقة السفلى. يستنتج قانون حجم متوازي المستطيلات ويفسّر دور مساحة القاعدة والارتفاع ووحدتَي القياس.</td></tr>
+<tr><th>١٢</th><td>د و١٠ ث</td><td>يقارن حجمَي البناءين ويعلّل اختيار صندوق الزرافة في وضعه المحدّد.</td></tr>
 <tr><th>١٣</th><td>٢ د و٢٥ ث</td><td>يسجّل توقّعه قبل الحساب ويقارن السعتين.</td></tr>
 <tr><th>١٤</th><td>د و١٠ ث</td><td>يفسّر كيف عدّ مكعّب المركز مرّة واحدة.</td></tr>
-<tr><th>١٥</th><td>د و٥٠ ث</td><td>يختار وحدة الحجم ويعلّل عدد الطبقات.</td></tr></tbody></table>
-<p>يتحقّق التطبيق من الأعداد والاختيارات. يناقش المعلّم مع الطالب تفسيراته المكتوبة. يستطيع الطالب حفظ إجاباته من نافذة الطباعة ومشاركتها بنفسه.</p></div></details>
+<tr><th>١٥</th><td>د و٥٠ ث</td><td>يختار وحدة الحجم ويعلّل عدد الطبقات وسبب ضرب مساحة القاعدة في الارتفاع.</td></tr></tbody></table>
+<p>يتحقّق التطبيق من الأعداد والاختيارات. يراجع المعلّم مع الطالب القانون الذي صاغه وتفسيراته المكتوبة. يستطيع الطالب حفظ إجاباته من نافذة الطباعة ومشاركتها بنفسه.</p></div></details>
 </main>
 <footer class="sitefoot"><div class="wrap">الكلية الإبراهيمية بالقدس <span>م. زهدي زاهدة</span></div></footer>
 </div>
 <div id="paper" hidden>
-<div class="student">
-<header><span>الكلية الإبراهيمية بالقدس</span><span>الرياضيات  ·  الصف السابع الأساسي</span><span>ورقة الطالب</span></header>
+<div class="student lead">
+<header><span>الكلية الإبراهيمية بالقدس</span><span>الرياضيات  ·  الصف السابع الأساسي</span><span>ورقة الطالب ١ من ٣</span></header>
 <div class="headrow"><h1>كيف أعدّ المكعّبات المخفيّة؟</h1><div class="info">الاسم <span class="blank" style="width:166px"></span> الشعبة <span class="blank" style="width:49px"></span></div></div>
 <p class="subtitle">أعمل مع كل شريحة في وقتها. أكتب إجابتي قبل النقاش وأحتفظ بتوقّعي الأوّل.</p>
-<section class="stage  first"><div><div class="flex"><h2>١. أتوقّع ثم أختبر طريقة العدّ</h2><span class="hint">الشرائح ١ إلى ٤</span></div>
-<p>المكعّب ممتلئ بلا فراغات. أتوقّع أن فيه <span class="blank" style="width:49px"></span> مكعّبًا صغيرًا.</p>
+<section class="stage first"><div><div class="flex"><h2>١. أتوقّع ثم أختبر طريقة العدّ</h2><span class="hint">الشرائح ١ إلى ٤</span></div>
+<p>المكعّب ممتلئ بلا فراغات. كم مكعّبًا تتوقّع أن يكون في البناء كلّه؟ <span class="blank" style="width:49px"></span></p>
 <div class="ansline">كيف عددتُها؟</div>
 <p>بعد رفع الطبقة العليا، كم مربّعًا أرى على الأوجه الثلاثة الظاهرة؟</p>
 <p>أرى <span class="blank" style="width:50px"></span> مربّعًا، وبقي في البناء <span class="blank" style="width:50px"></span> مكعّبًا.</p></div><div class="graphic"><div class="printed" data-model="intro"></div></div></section>
@@ -443,24 +549,59 @@ body:not(.filled) #paper,body.filled #responses{display:block!important}
 <p>في كلّ صفّ ٤ مكعّبات، وفي كلّ طبقة ٣ صفوف. الطبقتان كاملتان.</p>
 <div class="layer-print"><div>كم مكعّبًا في طبقة واحدة؟ <bdi dir="rtl"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div><div>كم مكعّبًا في الطبقتين معًا؟ <bdi dir="rtl"><i class="blank"></i> × <i class="blank"></i> = <i class="blank"></i></bdi></div></div>
 <div class="ansline">كيف عرفتَ عدد مكعّبات الطبقة السفلى مع أنّك لا تراها كلّها؟</div></div><div class="graphic"><div class="printed" data-model="hidden"></div></div></section>
-<section class="stage  "><div><div class="flex"><h2>٣. هل اكتملت الطبقة الثالثة؟</h2><span class="hint">الشرائح ٦ إلى ١١</span></div>
+<section class="stage  "><div><div class="flex"><h2>٣. هل اكتملت الطبقة الثالثة؟</h2><span class="hint">الشرائح ٦ إلى ٨</span></div>
 <p>فوق طبقتين مكعّب ذهبي. في الطبقة الكاملة صفّان من ٤ مكعّبات.</p>
 <p>عدد المكعّبات الآن <span class="blank" style="width:40px"></span> وأحتاج إلى <span class="blank" style="width:40px"></span> أخرى لإكمال الطبقة الثالثة.</p>
 <div class="ansline">لماذا لا يكفي قياس الارتفاع عند الركن الذهبي؟</div>
-<p>إذا كان طول حرف المكعّب ١ سم، فمساحة القاعدة ٨ <span class="blank" style="width:46px"></span> وحجم طبقة كاملة ٨ <span class="blank" style="width:42px"></span>.</p></div><div class="graphic"><div class="printed" data-model="build"></div></div></section>
+<div class="ansline"></div></div><div class="graphic"><div class="printed" data-model="build" data-initial="1"></div></div></section>
+<footer><span>م. زهدي زاهدة</span><span>مكعّبات الوحدة وحجم متوازي المستطيلات</span><span>١ / ٣</span></footer></div>
+<div class="student second">
+<header><span>الكلية الإبراهيمية بالقدس</span><span>الرياضيات · الصف السابع الأساسي</span><span class="paper-num">ورقة الطالب ٢ من ٣</span></header>
+<div class="headrow"><h1>٣. من الطبقات إلى قانون الحجم</h1><div class="info">الاسم <span class="blank" style="width:150px"></span> الشعبة <span class="blank" style="width:48px"></span></div></div>
+<section class="stage wide">
+<div class="flex"><h2>متى تتكرّر الطبقة نفسها؟</h2><span class="hint">الشريحة ٩</span></div>
+<p>حجم كلّ مكعّب ١ سم³. أعدّ المكعّبات في كلّ طبقة من أسفل إلى أعلى، ثم أحسب حجم كلّ مجسّم.</p>
+<div class="paper-figs"><figure><figcaption>متوازي المستطيلات</figcaption><svg class="figure-count" viewBox="-36 -42 88 86" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ثلاثة مكعبات في كل صف وصفّان في كل من طبقتين"><g stroke="#285c50" stroke-width="1.05" stroke-linejoin="round"><polygon points="-32,16 16,40 16,2 -32,-22" fill="#75b8a4"/><polygon points="48,24 16,40 16,2 48,-14" fill="#4f927e"/><polygon points="0,-38 48,-14 16,2 -32,-22" fill="#b9e0d1"/><polyline points="16,-30 -16,-14" fill="none"/><polyline points="-16,-14 -16,24" fill="none"/><polyline points="32,-22 0,-6" fill="none"/><polyline points="0,-6 0,32" fill="none"/><polyline points="-16,-30 32,-6" fill="none"/><polyline points="32,-6 32,32" fill="none"/><polyline points="-32,-3 16,21" fill="none"/><polyline points="16,21 48,5" fill="none"/></g></svg><p>مكعّبات الطبقات بدءًا من القاعدة</p><div class="formula-blank"><i class="blank"></i><b>+</b><i class="blank"></i></div><p>الحجم <span class="blank" style="width:55px"></span> سم³</p></figure><figure><figcaption>المجسّم المدرّج</figcaption><svg class="figure-steps" viewBox="-69 -57 138 126" preserveAspectRatio="xMidYMid meet" role="img" aria-label="أربع طبقات مربعة ممتلئة، تتناقص أطوال أضلاعها من أربعة مكعبات إلى مكعب واحد"><g stroke="#426f60" stroke-width="1.05" stroke-linejoin="round"><polygon points="-64,32 0,64 0,45 -64,13" fill="#cee4d9"/><polygon points="64,32 0,64 0,45 64,13" fill="#a8cbbc"/><polygon points="0,-19 64,13 0,45 -64,13" fill="#ecf4ee"/><polyline points="16,-11 -48,21" fill="none"/><polyline points="-48,21 -48,40" fill="none"/><polyline points="32,-3 -32,29" fill="none"/><polyline points="-32,29 -32,48" fill="none"/><polyline points="48,5 -16,37" fill="none"/><polyline points="-16,37 -16,56" fill="none"/><polyline points="-16,-11 48,21" fill="none"/><polyline points="48,21 48,40" fill="none"/><polyline points="-32,-3 32,29" fill="none"/><polyline points="32,29 32,48" fill="none"/><polyline points="-48,5 16,37" fill="none"/><polyline points="16,37 16,56" fill="none"/></g><g stroke="#285c50" stroke-width="1.05" stroke-linejoin="round"><polygon points="-48,13 0,37 0,18 -48,-6" fill="#75b8a4"/><polygon points="48,13 0,37 0,18 48,-6" fill="#4f927e"/><polygon points="0,-30 48,-6 0,18 -48,-6" fill="#b9e0d1"/><polyline points="16,-22 -32,2" fill="none"/><polyline points="-32,2 -32,21" fill="none"/><polyline points="32,-14 -16,10" fill="none"/><polyline points="-16,10 -16,29" fill="none"/><polyline points="-16,-22 32,2" fill="none"/><polyline points="32,2 32,21" fill="none"/><polyline points="-32,-14 16,10" fill="none"/><polyline points="16,10 16,29" fill="none"/></g><g stroke="#805e2c" stroke-width="1.05" stroke-linejoin="round"><polygon points="-32,-6 0,10 0,-9 -32,-25" fill="#e8b963"/><polygon points="32,-6 0,10 0,-9 32,-25" fill="#c69343"/><polygon points="0,-41 32,-25 0,-9 -32,-25" fill="#f4d694"/><polyline points="16,-33 -16,-17" fill="none"/><polyline points="-16,-17 -16,2" fill="none"/><polyline points="-16,-33 16,-17" fill="none"/><polyline points="16,-17 16,2" fill="none"/></g><g stroke="#426f60" stroke-width="1.05" stroke-linejoin="round"><polygon points="-16,-25 0,-17 0,-36 -16,-44" fill="#cee4d9"/><polygon points="16,-25 0,-17 0,-36 16,-44" fill="#a8cbbc"/><polygon points="0,-52 16,-44 0,-36 -16,-44" fill="#ecf4ee"/></g></svg><p>مكعّبات الطبقات بدءًا من القاعدة</p><div class="formula-blank"><i class="blank"></i><b>+</b><i class="blank"></i><b>+</b><i class="blank"></i><b>+</b><i class="blank"></i></div><p>الحجم <span class="blank" style="width:55px"></span> سم³</p></figure></div>
+<p>لماذا لا نحسب حجم المدرّج بضرب ١٦ في ٤؟ ما الذي يمثّله الناتج ٦٤ سم³؟</p><div class="ansline"></div><div class="ansline"></div>
+</section>
+<section class="stage"><div>
+<div class="flex"><h2>مساحة القاعدة وحجم الطبقة</h2><span class="hint">الشريحة ١٠</span></div>
+<p>أعود إلى البناء بعد إكمال الطبقة الثالثة وأكتب الوحدتين المناسبتين.</p>
+<p>إذا كان طول حرف المكعّب ١ سم، فمساحة القاعدة ٨ <span class="blank" style="width:46px"></span> وحجم طبقة كاملة ٨ <span class="blank" style="width:42px"></span>.</p>
+</div><div class="graphic"><div class="printed" data-model="build" data-initial="8"></div></div></section>
+<section class="stage wide">
+<div class="flex"><h2>أستنتج القانون</h2><span class="hint">الشريحة ١١</span></div>
+<p>أكتب قانون حجم متوازي المستطيلات بكلماتي.</p>
+<div class="ansline">حجم متوازي المستطيلات يساوي</div>
+<p>ماذا تمثّل مساحة القاعدة؟ وماذا يمثّل الارتفاع؟ لماذا نضربهما؟</p><div class="ansline"></div><div class="ansline"></div><div class="ansline"></div>
+</section>
+<footer><span>م. زهدي زاهدة</span><span>مكعّبات الوحدة وحجم متوازي المستطيلات</span><span>٢ / ٣</span></footer></div>
+<div class="student compact">
+<header><span>الكلية الإبراهيمية بالقدس</span><span>الرياضيات · الصف السابع الأساسي</span><span class="paper-num">ورقة الطالب ٣ من ٣</span></header>
+<div class="headrow"><h1>أطبّق القانون وأراجع توقّعي</h1><div class="info">الاسم <span class="blank" style="width:150px"></span> الشعبة <span class="blank" style="width:48px"></span></div></div>
+<section class="stage wide">
+<div class="flex"><h2>مقارنة شفهيّة</h2><span class="hint">الشريحة ١٢</span></div>
+<div class="print-pair">
+<figure><div class="printed" data-model="hidden"></div><figcaption>بناء السؤال ٢</figcaption></figure>
+<figure><div class="printed" data-model="build" data-initial="8"></div><figcaption>بناء السؤال ٣ بعد الإكمال</figcaption></figure></div>
+<p>أصف كلّ بناء بجملة ضرب. هل يختلف الحجمان؟ هل أستطيع تدوير أحد البناءين ليطابق الآخر؟</p>
+<p>في مقطع نقل الحيوانات، هل يكفي تساوي الحجمين لنقل الزرافة واقفةً؟ أيّ بُعد يهمّنا؟</p>
+</section>
 <section class="stage wide "><div><div class="flex"><h2>٤. أيّ العلبتين تسع عصيرًا أكثر؟</h2><span class="hint">الشريحة ١٣  ·  الأبعاد الداخليّة بالسنتيمتر</span></div>
 <div class="capacity">
 <table><thead><tr><th>العلبة</th><th>الطول</th><th>العرض</th><th>الارتفاع</th><th>السعة (سم³)</th></tr></thead><tbody><tr><td>أ</td><td>٧</td><td>٢٫٥</td><td>١٠</td><td></td></tr><tr><td>ب</td><td>٥</td><td>٢</td><td>١٢</td><td></td></tr></tbody></table>
 <div><p>قبل الحساب، أتوقّع أنّ العلبة <span class="blank" style="width:38px"></span> تسع أكثر.</p>
 <p>بعد الحساب، تبيّن أنّ العلبة <span class="blank" style="width:38px"></span> تسع أكثر.</p><p>الفرق بين السعتين <span class="blank" style="width:76px"></span> سم³.</p></div></div></div></section>
 <section class="stage wide "><div><div class="flex"><h2>٥. أعود إلى توقّعي الأوّل</h2><span class="hint">الشريحة ١٤</span></div>
-<div class="ansline">كيف تضمن طريقتي أن أحسب مكعّب الوسط مرّة واحدة؟</div></div></section>
+<p>توقّعي الأوّل <span class="blank" style="width:56px"></span> مكعّبًا. العدد الذي تحقّقتُ منه <span class="blank" style="width:56px"></span> مكعّبًا.</p>
+<div class="ansline">كيف تضمن طريقتي أن أحسب مكعّب الوسط مرّة واحدة؟</div><div class="ansline"></div>
+<p>إذا أخرجتُ مكعّب الوسط وحده، فكم مكعّبًا يبقى؟ <span class="blank" style="width:56px"></span></p></div></section>
 <div class="exit">
-<div class="flex"><h2>بطاقة الخروج</h2><span class="hint">الشريحة ١٥  ·  أجيب بمفردي</span></div>
+<div class="flex"><h2>بطاقة الخروج · ٥ علامات</h2><span class="hint">الشريحة ١٥  ·  أجيب بمفردي</span></div>
 <p>صندوق على شكل متوازي مستطيلات. مساحة قاعدته ١٠ سم² وحجمه ٣٠ سم³. سُمك كلّ طبقة ١&nbsp;سم.</p>
 <p>حجم الطبقة الواحدة <span class="blank" style="width:51px"></span> <span class="unit">وأُحيط وحدته بدائرة (سم² / سم³)</span> &nbsp; &nbsp; عدد الطبقات التي تملأ الصندوق <span class="blank" style="width:50px"></span>.</p>
-<div class="ansline">عرفتُ عدد الطبقات لأنّ</div></div>
-<footer><span>م. زهدي زاهدة</span><span>درس الحجم  ·  مكعّبات الوحدة والطبقات</span></footer></div></div>
+<p>كيف عرفتَ عدد الطبقات؟ ولماذا نضرب مساحة القاعدة في الارتفاع؟</p><div class="ansline"></div><div class="ansline"></div><div class="ansline"></div></div>
+<footer><span>م. زهدي زاهدة</span><span>مكعّبات الوحدة وحجم متوازي المستطيلات</span><span>٣ / ٣</span></footer></div></div>
 <div id="responses" hidden></div>
 <script>
 'use strict';
@@ -602,7 +743,7 @@ for (const box of all('[data-controls]')) {
   const q = box.closest('.sheet').id;
   const btn = document.createElement('button');
   btn.className = 'solid check';
-  btn.textContent = q === 'q5' ? 'أراجع تفسيري' : q === 'exit' ? 'أراجع بطاقة الخروج' : 'أتحقّق من إجاباتي';
+  btn.textContent = q === 'q3' ? 'أتحقّق من السؤال ٣ كاملًا' : q === 'q5' ? 'أراجع تفسيري' : q === 'exit' ? 'أراجع بطاقة الخروج' : 'أتحقّق من إجاباتي';
   box.className = 'checkbar';
   box.append(btn);
   const hint = box.nextElementSibling;
@@ -664,6 +805,7 @@ function feedback(sheet,msg,ok=false){
 function clearResult(s){
   feedback(s,'');
   for(const e of all('[aria-invalid]',s))e.removeAttribute('aria-invalid');
+  if(s.id==='q3')byId('q3Live').textContent='';
 }
 function fail(id,msg){
   const e=byId(id);
@@ -742,6 +884,68 @@ byId('lockBox').onclick=()=>{
   if(!value('beforeBox'))return fail('beforeBox','اختر العلبة التي تتوقّع أن تسع أكثر قبل الحساب.');
   progress.box=true;save();clearResult(byId('q4'));syncBox();updateCount();byId('capA').focus();
 };
+// Show the selected layer in its original orientation using the diagram's own groups.
+const layerDiagram=byId('layer9').querySelector('.figure-steps');
+const layerParts=all('g',layerDiagram);
+const diagramLabel=layerDiagram.getAttribute('aria-label');
+const layerNames=['الأولى','الثانية','الثالثة','الرابعة'];
+const layerCodes=['stairsL1','stairsL2','stairsL3','stairsL4'];
+layerCodes.forEach((id,i)=>{
+  const f=byId(id);
+  f.setAttribute('aria-describedby','layerTip');
+  f.addEventListener('focus',()=>{
+    layerDiagram.setAttribute('data-isolated',String(i));
+    layerDiagram.setAttribute('aria-label','الطبقة '+layerNames[i]+' وحدها من أسفل المدرّج');
+    layerParts.forEach((g,j)=>{
+      if(i!==j)g.setAttribute('hidden','');
+      else g.setAttribute('transform','translate(0 '+[-16.5,2.5,21.5,40.5][i]+')');
+    });
+  });
+  f.addEventListener('blur',()=>{
+    layerDiagram.removeAttribute('data-isolated');
+    layerDiagram.setAttribute('aria-label',diagramLabel);
+    layerParts.forEach(g=>{g.removeAttribute('hidden');g.removeAttribute('transform')});
+  });
+});
+function goodAnswer(f){
+  const v=f.value.trim();
+  return f.tagName==='SELECT' ? v===f.dataset.match : validNumber(v)&&Number(numeric(v))===Number(f.dataset.match);
+}
+function layerAdvice(f){
+  if(f.tagName==='SELECT')return 'فكّر في وحدة تغطية السطح ووحدة ملء الحيّز.';
+  if(f.id==='stairsVolume' && Number(numeric(f.value))===64)return 'هل تضمّ كلّ طبقة عدد مكعّبات الطبقة السفلى نفسه؟ استبعد الحيّز الخالي فوق الدرجات.';
+  if(f.id.endsWith('Volume'))return 'اجمع أعداد مكعّبات الطبقات التي سجّلتها في المجسّم نفسه.';
+  if(f.id.startsWith('stairs'))return 'ابدأ من أسفل المدرّج. اختر خانة الطبقة المظلّلة، ثم عدّ صفوفها وعدد المكعّبات في كلّ صفّ.';
+  if(f.id.startsWith('prism'))return 'عدّ صفوف الطبقة العليا ومكعّبات كلّ صفّ. هل تختلف الطبقة السفلى عنها؟';
+  return 'عُد إلى البناء قبل الإضافة. احسب المكعّب الذهبيّ مرّة واحدة فقط.';
+}
+function localCheck(id,keys,ok){
+  const reply=byId(id+'Reply'),fields=keys.map(byId);
+  byId(id).onclick=()=>{
+    const missing=fields.filter(f=>!f.value.trim()),incorrect=fields.filter(f=>f.value.trim()&&!goodAnswer(f));
+    const failed=[...missing,...incorrect];
+    for(const f of fields){
+      if(failed.includes(f))f.setAttribute('aria-invalid','true');
+      else f.removeAttribute('aria-invalid');
+    }
+    reply.classList.toggle('ok',!failed.length);
+    reply.textContent=missing.length?'أكمل الخانات المظلّلة ثم تحقّق مرّة أخرى.':incorrect.length?layerAdvice(incorrect[0]):ok;
+    if(failed.length)failed[0].focus();
+  };
+  for(const f of fields)f.addEventListener('input',()=>{reply.textContent='';reply.classList.remove('ok')});
+}
+localCheck('checkStart',['now','missing'],'العددان صحيحان. جرّب إكمال الطبقة بالمكعّبات.');
+localCheck('checkPairs',['prismL1','prismL2','prismVolume',...layerCodes,'stairsVolume'],'أحسنتَ في العدّ وحساب الحجمين. في أيّ المجسّمين تكرّر العدد نفسه في كلّ طبقة؟');
+localCheck('checkUnits',['areaUnit','volumeUnit'],'الوحدتان صحيحتان. ماذا تقيس كلّ واحدة منهما؟');
+function focusError(sheet,f,message){
+  if(sheet.id==='q3'){
+    const live=byId('q3Live');
+    const host=f.closest('.layer-fields,.fields')||f.closest('label')||f;
+    host.before(live);
+    live.textContent=message;
+  }
+  f.focus();
+}
 function check(s){
   clearResult(s);
   const missing=[],incorrect=[];
@@ -749,34 +953,35 @@ function check(s){
     const v=f.value.trim();
     if(!written(v))missing.push(f);
     else if(f.dataset.match){
-      const valid=f.tagName==='SELECT' ? v===f.dataset.match : validNumber(v)&&Number(numeric(v))===Number(f.dataset.match);
-      if(!valid)incorrect.push(f);
+      if(!goodAnswer(f))incorrect.push(f);
     }
   }
   for(const f of [...missing,...incorrect])f.setAttribute('aria-invalid','true');
   if(missing.length){
     feedback(s,'أكمل الخانات المظلّلة، بما فيها التفسير المطلوب. عدد الخانات الفارغة '+number(missing.length)+'.');
-    missing[0].focus();return;
+    focusError(s,missing[0],'أكمل هذه الخانة أولًا.');return;
   }
   const rethink={
     q1:'هل فرّقت بين مربّعات الأوجه الثلاثة ومكعّبات الطبقتين المتبقّيتين؟',
     q2:incorrect.some(e=>['rowCount','rowCubes','oneLayer'].includes(e.id))
       ? 'ابدأ بطبقة واحدة. اضرب عدد المكعّبات في الصفّ بعدد الصفوف في تلك الطبقة.'
       : 'حسبتَ مكعّبات طبقة واحدة. كم طبقة مثلها في البناء؟ اضرب ناتجك الأوّل في عدد الطبقات.',
-    q3:incorrect.some(e=>e.matches('select'))?'فكّر في وحدة تغطية السطح ووحدة ملء الحيّز.':'عُد إلى البناء قبل الإضافة. احسب المكعّب الذهبيّ مرّة واحدة فقط.',
+    q3:incorrect.length?layerAdvice(incorrect[0]):'',
     q4:'استعمل الأبعاد الداخليّة، وتذكّر أنّ عرض العلبة أ يساوي اثنين ونصفًا.',
     exit:'تحقّق من حجم طبقة واحدة ووحدته، ثم قارن حجمها بحجم الصندوق.'
   };
   if(incorrect.length){
-    feedback(s,'راجع الخانات المظلّلة. '+rethink[s.id]);return;
+    feedback(s,'راجع الخانات المظلّلة. '+rethink[s.id]);
+    if(s.id==='q3')focusError(s,incorrect[0],rethink.q3);
+    return;
   }
   const success={
     q1:'العددان بعد الرفع صحيحان. احتفظنا بتوقّعك الأوّل للسؤال ٥.',
     q2:'أحسنت! في كلّ طبقة ١٢ مكعّبًا، وفي الطبقتين معًا ٢٤ مكعّبًا. ناقش مع معلّمك كيف عرفتَ عدد مكعّبات الطبقة السفلى.',
-    q3:'أحسنت في حساب العددين واختيار وحدتَي القياس. ناقش مع معلّمك سبب اختلاف الارتفاع بين الأركان.',
+    q3:'الحسابات والوحدات صحيحة. اعرض قانونك وتفسيرك على المعلّم، ووضّح لماذا لا نكرّر الطبقة الأولى في المدرّج.',
     q4:'حسبت السعتين والفرق بينهما بصورة صحيحة. '+(value('beforeBox')===value('afterBox')?'ما الذي أيّد توقّعك الأوّل؟':'ما الذي غيّر توقّعك الأوّل؟'),
     q5:'سجّلتَ تفسيرك. راجعه مع معلّمك. هل حدّدت طبقة مكعّب الوسط وبيّنت لماذا لا يتكرّر عدّه؟',
-    exit:'أحسنت في حساب حجم الطبقة وعدد الطبقات واختيار الوحدة. راجع مع المعلّم ما يمثّله كلّ عدد في تفسيرك.'
+    exit:'الحسابات والوحدة صحيحة. راجع مع المعلّم كيف عرفتَ عدد الطبقات ولماذا نضرب مساحة القاعدة في الارتفاع.'
   };
   feedback(s,success[s.id],true);
 }
@@ -791,14 +996,15 @@ const embeddedSlides=lessonParams.get('embed')==='slides' && window.self!==windo
 document.documentElement.classList.toggle('in-slides',embeddedSlides);
 document.documentElement.classList.toggle('from-deck',validSource&&!embeddedSlides);
 function showLayerTask(slide){
-  const target=slide===9||slide===10?byId('layer'+slide):null;
+  const target=[9,10,11].includes(slide)?byId('layer'+slide):null;
   const previous=document.querySelector('#q3 .subtask[aria-current="step"]');
   if(previous)previous.removeAttribute('aria-current');
   if(target)target.setAttribute('aria-current','step');
-  if(!target&&!previous)return;
   requestAnimationFrame(()=>{
     if(byId('q3').hidden)return;
-    (target||byId('q3')).scrollIntoView({block:slide===9?'end':target?'center':'start',behavior:'instant'});
+    if(target && target.getAttribute('aria-current')!=='step')return;
+    if(target && !embeddedSlides)target.focus({preventScroll:true});
+    (target||byId('q3')).scrollIntoView({block:'start',behavior:'instant'});
   });
 }
 if(embeddedSlides)window.showLayerTask=showLayerTask;
@@ -841,10 +1047,12 @@ byId('reset').onclick=()=>{
 const groups=[
   [['guess','توقّعي الأوّل'],['strategy','طريقة العدّ'],['squares','مربّعات الأوجه الظاهرة بعد الرفع'],['remaining','المكعّبات الباقية']],
   [['oneLayer','عدد المكعّبات في طبقة واحدة'],['hiddenTotal','عدد المكعّبات في الطبقتين معًا'],['hiddenReason','كيف عرفتُ عدد مكعّبات الطبقة السفلى؟']],
-  [['now','عدد المكعّبات في البناء الأصليّ'],['missing','عدد المكعّبات الناقصة'],['corner','سبب عدم كفاية قياس الركن'],['areaUnit','وحدة مساحة القاعدة'],['volumeUnit','وحدة حجم الطبقة']],
+  [['now','عدد المكعّبات في البناء الأصليّ'],['missing','عدد المكعّبات الناقصة'],['corner','سبب عدم كفاية قياس الركن'],
+   ['prismVolume','طبقات متوازي المستطيلات وحجمه (سم³)'],['stairsVolume','طبقات المدرّج وحجمه (سم³)'],['stairsReason','ما الذي يمثّله الناتج ٦٤ سم³؟'],
+   ['areaUnit','وحدة مساحة القاعدة'],['volumeUnit','وحدة حجم الطبقة'],['volumeRule','قانون حجم متوازي المستطيلات'],['ruleReason','معنى العاملين وسبب الضرب']],
   [['beforeBox','توقّعي قبل الحساب'],['capA','سعة أ (سم³)'],['capB','سعة ب (سم³)'],['afterBox','العلبة الأكبر سعةً'],['difference','الفرق (سم³)']],
   [['middleReason','كيف حسبتُ مكعّب الوسط مرّة واحدة؟']],
-  [['layerVolume','حجم الطبقة الواحدة'],['layerUnit','الوحدة'],['layerCount','عدد الطبقات'],['exitReason','عرفتُ عدد الطبقات لأنّ…']]
+  [['layerVolume','حجم الطبقة الواحدة'],['layerUnit','الوحدة'],['layerCount','عدد الطبقات'],['exitReason','عدد الطبقات وسبب ضرب مساحة القاعدة في الارتفاع']]
 ];
 function makeAnswers(){
   const root=byId('responses');root.replaceChildren();
@@ -867,6 +1075,13 @@ function makeAnswers(){
         equation.dir='rtl';
         equation.style.cssText='display:inline-flex;gap:5px';
         for(const token of [a,'×',b,'=',c])add(equation,'span',token);
+      }else if(id==='prismVolume'||id==='stairsVolume'){
+        const equation=add(p,'bdi','');
+        equation.dir='rtl';
+        equation.style.cssText='display:inline-flex;gap:5px';
+        const layerIds=id==='prismVolume'?['prismL1','prismL2']:layerCodes;
+        for(const field of layerIds){add(equation,'span',value(field)||'……');add(equation,'span',field===layerIds.at(-1)?'=':'+')}
+        add(equation,'span',value(id)||'……');
       }else add(p,'span',value(id)?(byId(id).tagName==='SELECT'?selLabel(id):value(id)):'............................');
     }
   });
