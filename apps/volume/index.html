@@ -67,6 +67,116 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid
 .grade7-link{display:inline-flex;align-items:center;gap:10px;background:#e7f2ec;color:#164b3e;border:1px solid #b2cabe;border-radius:8px;padding:5px 13px;font-weight:700;text-decoration:none;font-size:.94rem}
 .grade7-link:hover{background:#d4ebdf}.grade7-link b{font-size:1.1rem}
 @media(max-width:720px){.mast .bar{flex-wrap:wrap;padding-block:10px;gap:8px}.grade7-link{order:3;width:100%;justify-content:center;font-size:.9rem}}
+/* Sheet 5. A symbol identifies a physical edge, while an arrow shows its current direction. */
+#sheet-5{container:turns / inline-size}
+.turn-lab{--edge5:#0056c7;--edge2:#bd4100;--edge3:#7c219f}
+.turn-lab .edge-5{--tone:var(--edge5)}
+.turn-lab .edge-2{--tone:var(--edge2)}
+.turn-lab .edge-3{--tone:var(--edge3)}
+.turn-guide,.turn-options,.turn-tracks,.turn-tabs,.turn-print-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.turn-guide{justify-content:space-between;gap:6px 15px;color:#35534d;padding:9px 14px;background:#f1f6f2;border-radius:9px}
+.turn-guide span,.turn-tracks button,.turn-print-key span{display:inline-flex;align-items:center;gap:7px}
+.turn-guide b{color:#122f2a}
+.turn-dir{width:26px;height:21px;vertical-align:middle;flex-shrink:0;color:#206251}
+.turn-intro{font-size:.98rem}
+.turn-options{justify-content:space-between;margin:10px 0 12px}
+.turn-lab button{line-height:1.5;min-height:39px;border:1px solid #b8ccc5;border-radius:8px;font-weight:700;color:#183f35;background:white;padding:5px 13px;font-size:.92rem}
+.turn-lab button:hover{background:#f2f7f6;border-color:var(--tone,#206251)}
+.turn-lab button[aria-pressed=true]{color:white;background:var(--tone,#183f35);border-color:var(--tone,#183f35)}
+.turn-lab .turn-tracks button:not([aria-pressed=true]){color:var(--tone,#183f35)}
+.turn-icon{width:19px;height:19px;fill:currentColor}
+.turn-actions{display:flex;align-items:center;gap:7px}
+.turn-lab #turn-watch{display:inline-flex;align-items:center;gap:5px}
+.turn-print-copy{display:none}
+.turn-print-key,.turn-tabs{display:none}
+.turn-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.turn-figure{margin:0;border:1px solid #d6e3df;background:#fbfcfb;border-radius:12px;padding:7px 0 1px}
+.turn-figure figcaption{font-size:1.02rem;text-align:center;color:#1d4139;font-weight:bold}
+.turn-plot{display:block;width:100%;height:auto;overflow:visible}
+.turn-plot text{font-family:var(--font);fill:var(--tone);font-size:19.5px;font-weight:750;direction:rtl;text-anchor:middle}
+.turn-line,.turn-stem{stroke:var(--tone);stroke-linejoin:round;stroke-linecap:round;fill:none}
+.turn-stem{stroke-width:1.9}
+.turn-line{stroke-width:6}
+.turn-edge .turn-mark{fill:var(--tone);stroke:white;stroke-width:2;stroke-linejoin:round}
+.turn-message{padding:6px 10px;border-inline-start:4px solid var(--track-color,#163e34);color:#193d34;background:#f4f6f2;font-size:.93rem}
+.turn-lab .orient thead .turn-dir{display:block;margin:0 auto 2px}
+.turn-lab .orient th{line-height:1.55}
+.turn-lab .orient thead span{white-space:nowrap}
+.turn-lab .orient thead th:first-child{width:14%}
+.turn-lab .orient tbody th{font-weight:700;font-size:1.04rem}
+@media screen{
+ .turn-running .turn-plot>:not(:last-child){visibility:hidden}
+ .turn-running .turn-plot{pointer-events:none}
+ @media (prefers-reduced-motion:reduce){.turn-lab #turn-watch{display:none}}
+ .turn-lab .turn-edge{cursor:pointer}
+ .turn-lab .turn-edge:is(:hover,.emphasized) .turn-line{stroke-width:8}
+ .turn-lab .turn-edge.emphasized .turn-stem{stroke-width:3}
+ .turn-lab .turn-edge.muted{--tone:#586873}
+ .turn-lab .turn-edge.muted .turn-line{stroke-width:3}
+ .turn-lab .turn-edge.muted .turn-stem{stroke-width:1.2}
+ .turn-lab .turn-edge.muted text{font-weight:500}
+ .turn-lab.hide-axes .axis-name{display:none}
+ .turn-lab .turn-figure.in-use{border-color:#498272;box-shadow:inset 0 0 0 1px #498272}
+ .turn-lab .orient tr:focus-within th,.turn-lab .orient td:focus-within{background:#e2f0ec}
+ .turn-lab .orient input{min-height:37px;font-size:16px}
+ @container turns (min-width:531px) and (max-width:695px){
+  .turn-lab .turn-options button{padding-inline:7px;font-size:.86rem}
+  .turn-lab .turn-options,.turn-tracks,.turn-actions{gap:5px}
+ }
+ @container turns (max-width:638px){
+  .turn-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px auto 0}
+  .turn-tabs button{padding:5px 1px;border-radius:9px 9px 0 0}
+  .turn-gallery{display:block}
+  .turn-figure{border-radius:0 0 10px 10px;padding:3px 0}
+  .turn-figure figcaption{display:none}
+  .turn-lab[data-active-pose="1"] .turn-figure:not([data-pose="1"]),
+  .turn-lab[data-active-pose="2"] .turn-figure:not([data-pose="2"]),
+  .turn-lab[data-active-pose="3"] .turn-figure:not([data-pose="3"]){display:none}
+  .turn-plot{max-width:344px;margin:auto}
+  .turn-lab[data-active-pose="1"] .orient tbody tr:nth-child(1) th,
+  .turn-lab[data-active-pose="2"] .orient tbody tr:nth-child(2) th,
+  .turn-lab[data-active-pose="3"] .orient tbody tr:nth-child(3) th{background:#163e34;color:white}
+  .turn-lab .orient thead th:first-child{width:17%}
+  .turn-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.86rem;gap:5px;padding:8px 1px}
+  .turn-guide span{display:flex;flex-flow:column;line-height:1.5;gap:1px;text-align:center}
+  .turn-guide b{font-size:.95rem}
+  .turn-lab .orient thead span{display:block}
+  .turn-lab .orient th,.turn-lab .orient td{padding:5px 1px}
+ }
+ @container turns (max-width:530px){
+  .turn-tracks{width:100%;display:grid;grid-template-columns:.85fr repeat(3,1fr);gap:4px}
+  .turn-tracks button{padding-inline:1px;justify-content:center;gap:3px;font-size:.85rem}
+  .turn-actions{width:100%;justify-content:space-between}
+  .turn-lab #turn-watch,.turn-lab #turn-names{border:0;min-height:35px;background:transparent;text-decoration:underline;text-underline-offset:4px;color:#204f44;padding:3px 0;font-size:.84rem}
+  .turn-guide{font-size:.77rem}
+  .turn-options{margin-bottom:4px;gap:3px}
+  .turn-lab .orient{font-size:clamp(11px,3.3vw,14px)}
+  .turn-lab .orient thead th:first-child{width:18%}
+ }
+}
+@media print{
+ #sheet-5{container-type:normal}
+ .turn-running .turn-plot>:last-child,.turn-screen-copy{display:none}
+ .turn-print-copy{display:inline}
+ .turn-tabs,.turn-options,.turn-message,.turn-lab h3:first-child{display:none!important}
+ .turn-print-key{display:flex;justify-content:space-around;font-weight:700;margin:1mm 0 2mm}
+ .turn-print-key span{color:var(--tone)}
+ .turn-print-key .turn-icon{width:15px;height:15px}
+ .turn-gallery{gap:2mm;margin:0 0 3mm}
+ .turn-figure{border-radius:2mm;padding:1.5mm 0 0}
+ .turn-figure figcaption{font-size:10.5pt}
+ .turn-plot text{font-size:20px}
+ .turn-guide{font-size:10pt;padding:2mm;gap:2mm}
+ .turn-lab .turn-intro{font-size:10.5pt;margin:2mm 0}
+ .turn-lab .orient .turn-dir{display:none}
+ .turn-lab .orient th,.turn-lab .orient td{padding:1mm}
+ .turn-lab .orient .cell input{min-height:7mm}
+ #sheet-5 .task+.task{margin:4mm 0 0;padding-top:3mm}
+ #sheet-5 .task+.task h3{display:none}
+ #sheet-5 .explain{margin-top:3mm;gap:1mm}
+ #sheet-5 textarea{height:20mm}
+}
+
 </style></head><body>
 
 <header class="mast"><div class="wrap bar"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">∑</span> مختبر تطبيقات الرياضيات</a><a class="grade7-link" href="grade7.html">ورقة الصف السابع <b aria-hidden="true">←</b></a><a href="#teacher" class="teacher-link">دليل المعلّم</a></div></header>
@@ -94,8 +204,90 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid
  <footer class="paper-foot printonly"><span>حزمة الحجوم · حجم المكعب</span><span>٤ / ٥</span></footer></article><article class="sheet" id="sheet-5" aria-labelledby="title-5">
  <div class="printonly paper-head"><span>الكلية الإبراهيمية · القدس</span><span>رياضيات الصف الخامس</span></div>
  <header class="sheet-head"><div class="over">الورقة ٥ من ٥</div><h2 id="title-5">ماذا يتغيّر عندما أُدير الصندوق؟</h2><p>أتتبّع الحرف نفسه بعد التدوير وأفسّر ثبات حجم المجسّم.</p></header>
- <div class="printonly student">الاسم __________________________ <span>الشعبة __________</span> التاريخ ______________</div><section class="task"><h3>أتتبّع حروف الصندوق</h3><p>في هذه الرسوم نسمّي البُعد الأفقي الأمامي طولًا، والممتدّ إلى الخلف عرضًا، والرأسي ارتفاعًا. الصندوق نفسه في الأوضاع الثلاثة.</p><div class="legend"><span>الأزرق · ٥ سم</span><span>الأحمر · ٢ سم</span><span>الداكن · ٣ سم</span></div><div class="figs turns"><figure><svg class="figure-turn1" viewBox="-3 26 116 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="الوضعية ١، الأفقي ٥ سم، والعمق ٢ سم، والرأسي ٣ سم"><polygon points="12,88 87,88 87,55 12,55" fill="#e4f0e8"/><polygon points="87,88 101,78 101,45 87,55" fill="#c0dbd0"/><polygon points="12,55 87,55 101,45 26,45" fill="#eff6ee"/><path d="M12 88L87 88" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M12 55L87 55" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M26 78L101 78" fill="none" stroke="#246487" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M26 45L101 45" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M12 88L26 78" fill="none" stroke="#ad4c3d" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M12 55L26 45" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M87 88L101 78" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M87 55L101 45" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M12 88L12 55" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M26 78L26 45" fill="none" stroke="#2e3732" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M87 88L87 55" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M101 78L101 45" fill="none" stroke="#2e3732" stroke-width="1.9"/><text x="49.5" y="67" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#246487">٥</text><text x="6" y="73.5" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#2e3732">٣</text><text x="104.0" y="53.0" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#ad4c3d">٢</text></svg><figcaption>الوضعية ١</figcaption></figure><figure><svg class="figure-turn2" viewBox="-18 15 116 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="الوضعية ٢، الأفقي ٣ سم، والعمق ٢ سم، والرأسي ٥ سم"><polygon points="12,88 57,88 57,33 12,33" fill="#e4f0e8"/><polygon points="57,88 71,78 71,23 57,33" fill="#c0dbd0"/><polygon points="12,33 57,33 71,23 26,23" fill="#eff6ee"/><path d="M12 88L57 88" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M12 33L57 33" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M26 78L71 78" fill="none" stroke="#2e3732" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M26 23L71 23" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M12 88L26 78" fill="none" stroke="#ad4c3d" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M12 33L26 23" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M57 88L71 78" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M57 33L71 23" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M12 88L12 33" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M26 78L26 23" fill="none" stroke="#246487" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M57 88L57 33" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M71 78L71 23" fill="none" stroke="#246487" stroke-width="1.9"/><text x="34.5" y="45" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#2e3732">٣</text><text x="6" y="62.5" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#246487">٥</text><text x="74.0" y="31.0" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#ad4c3d">٢</text></svg><figcaption>الوضعية ٢</figcaption></figure><figure><svg class="figure-turn3" viewBox="-1 30 116 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="الوضعية ٣، الأفقي ٥ سم، والعمق ٣ سم، والرأسي ٢ سم"><polygon points="12,88 87,88 87,66 12,66" fill="#e4f0e8"/><polygon points="87,88 108,73 108,51 87,66" fill="#c0dbd0"/><polygon points="12,66 87,66 108,51 33,51" fill="#eff6ee"/><path d="M12 88L87 88" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M12 66L87 66" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M33 73L108 73" fill="none" stroke="#246487" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M33 51L108 51" fill="none" stroke="#246487" stroke-width="1.9"/><path d="M12 88L33 73" fill="none" stroke="#2e3732" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M12 66L33 51" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M87 88L108 73" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M87 66L108 51" fill="none" stroke="#2e3732" stroke-width="1.9"/><path d="M12 88L12 66" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M33 73L33 51" fill="none" stroke="#ad4c3d" stroke-width="1.9" stroke-dasharray="3 3"/><path d="M87 88L87 66" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><path d="M108 73L108 51" fill="none" stroke="#ad4c3d" stroke-width="1.9"/><text x="49.5" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#246487">٥</text><text x="6" y="79.0" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#ad4c3d">٢</text><text x="107.5" y="61.5" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#2e3732">٣</text></svg><figcaption>الوضعية ٣</figcaption></figure></div><table class="orient"><thead><tr><th>الوضعية</th><th>الطول (سم)</th><th>العرض (سم)</th><th>الارتفاع (سم)</th><th>الحجم (سم³)</th></tr></thead><tbody><tr><th scope="row">١</th><td><label class="field cell"><span>الطول في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="5" aria-label="الطول في الوضعية ١"></label></td><td><label class="field cell"><span>العرض في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="العرض في الوضعية ١"></label></td><td><label class="field cell"><span>الارتفاع في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="3" aria-label="الارتفاع في الوضعية ١"></label></td><td><label class="field cell"><span>الحجم في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="30" aria-label="الحجم في الوضعية ١"></label></td></tr><tr><th scope="row">٢</th><td><label class="field cell"><span>الطول في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="3" aria-label="الطول في الوضعية ٢"></label></td><td><label class="field cell"><span>العرض في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="العرض في الوضعية ٢"></label></td><td><label class="field cell"><span>الارتفاع في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="5" aria-label="الارتفاع في الوضعية ٢"></label></td><td><label class="field cell"><span>الحجم في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="30" aria-label="الحجم في الوضعية ٢"></label></td></tr><tr><th scope="row">٣</th><td><label class="field cell"><span>الطول في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="5" aria-label="الطول في الوضعية ٣"></label></td><td><label class="field cell"><span>العرض في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="3" aria-label="العرض في الوضعية ٣"></label></td><td><label class="field cell"><span>الارتفاع في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="الارتفاع في الوضعية ٣"></label></td><td><label class="field cell"><span>الحجم في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="30" aria-label="الحجم في الوضعية ٣"></label></td></tr></tbody></table></section><section class="task"><h3>أفسّر ما بقي ثابتًا</h3><label class="field"><span>في أيّ وضعية صار الحرف الأزرق ارتفاعًا؟</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="في أيّ وضعية صار الحرف الأزرق ارتفاعًا؟"></label><label class="explain"><span>قالت زميلتي إن الصندوق الأعلى في الرسم يسع مكعبات أكثر. كيف تقنعها برأيك؟ استعمل الأبعاد أو المكعبات في تفسيرك.</span><textarea rows="2" aria-label="قالت زميلتي إن الصندوق الأعلى في الرسم يسع مكعبات أكثر. كيف تقنعها برأيك؟ استعمل الأبعاد أو المكعبات في تفسيرك."></textarea></label></section>
- <div class="checkbar"><button class="check solid" type="button">تحقّق من إجاباتي</button><button type="button" class="hintbtn textbtn" aria-expanded="false">تلميح</button></div><p class="hint" hidden>ابدأ بالحرف الأزرق وطوله ٥ سم. انظر إلى موقعه بعد كل تدوير، ثم قارن عوامل الضرب.</p><p class="feedback" role="status"></p>
+ <div class="printonly student">الاسم __________________________ <span>الشعبة __________</span> التاريخ ______________</div><section class="task turn-lab" data-active-pose="1" data-tracking="all">
+<h3>كيف أميّز الأبعاد الثلاثة؟</h3>
+<div class="turn-guide"><span><svg viewBox="0 0 32 24" aria-hidden="true" class="turn-dir"><path d="M3 12H29 M9 6L3 12L9 18 M23 6L29 12L23 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><b>الطول</b> أفقيّ في الأمام</span><span><svg viewBox="0 0 32 24" aria-hidden="true" class="turn-dir"><path d="M6 20L26 4 M6 12V20H14 M18 4H26V12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><b>العرض</b> يمتدّ إلى الخلف</span><span><svg viewBox="0 0 32 24" aria-hidden="true" class="turn-dir"><path d="M16 2V22 M10 8L16 2L22 8 M10 16L16 22L22 16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><b>الارتفاع</b> رأسيّ</span></div>
+<p class="turn-intro"><span class="turn-screen-copy">اختر علامة لتتبّع الحرف نفسه.</span><span class="turn-print-copy">تتبّع العلامة نفسها بعد التدوير.</span> حدّد اتجاه الحرف في كلّ وضعية، ثم اكتب قياسه في الجدول.</p>
+<div class="turn-options">
+<div class="turn-tracks" role="group" aria-label="اختيار حرف لتتبّعه"><button type="button" data-track="all" aria-pressed="true">الكلّ</button><button type="button" class="edge-5" data-track="5" aria-pressed="false" aria-label="أتتبّع حرف الدائرة، ٥ سم"><svg aria-hidden="true" viewBox="0 0 24 24" class="turn-icon"><circle class="turn-mark" cx="12" cy="12" r="8"/></svg>٥ سم</button><button type="button" class="edge-2" data-track="2" aria-pressed="false" aria-label="أتتبّع حرف المثلث، ٢ سم"><svg aria-hidden="true" viewBox="0 0 24 24" class="turn-icon"><path class="turn-mark" d="M12 2l10 17h-20Z"/></svg>٢ سم</button><button type="button" class="edge-3" data-track="3" aria-pressed="false" aria-label="أتتبّع حرف المربّع، ٣ سم"><svg aria-hidden="true" viewBox="0 0 24 24" class="turn-icon"><rect class="turn-mark" x="4" y="4" width="16" height="16" rx="1"/></svg>٣ سم</button></div>
+<div class="turn-actions"><button type="button" id="turn-watch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 10a8.4 8.4 0 1 0 0 5M20 4v6h-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>شاهد التدوير</button><button type="button" id="turn-names" aria-pressed="false">إخفاء أسماء الأبعاد</button></div>
+</div>
+<div class="turn-print-key"><span class="edge-5"><svg aria-hidden="true" viewBox="0 0 24 24" class="turn-icon"><circle class="turn-mark" cx="12" cy="12" r="8"/></svg>٥ سم</span><span class="edge-2"><svg aria-hidden="true" viewBox="0 0 24 24" class="turn-icon"><path class="turn-mark" d="M12 2l10 17h-20Z"/></svg>٢ سم</span><span class="edge-3"><svg aria-hidden="true" viewBox="0 0 24 24" class="turn-icon"><rect class="turn-mark" x="4" y="4" width="16" height="16" rx="1"/></svg>٣ سم</span></div>
+<div class="turn-tabs" role="group" aria-label="عرض وضعية الصندوق"><button type="button" data-show-pose="1" aria-pressed="true">الوضعية ١</button><button type="button" data-show-pose="2" aria-pressed="false">الوضعية ٢</button><button type="button" data-show-pose="3" aria-pressed="false">الوضعية ٣</button></div>
+<div class="turn-gallery">
+<figure class="turn-figure" data-pose="1">
+<figcaption>الوضعية ١</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" class="turn-plot" viewBox="0 0 300 262" role="img" aria-label="الطول ٥ سم وعلامته الدائرة، العرض ٢ سم وعلامته المثلث، الارتفاع ٣ سم وعلامته المربّع." direction="rtl">
+<g stroke="#7b9198" stroke-width="2" stroke-linejoin="round">
+<path fill="#dfeaec" d="M12 102 L162 102 L162 192 L12 192Z"/>
+<path fill="#f7fbfb" d="M12 102 L162 102 L198 74 L48 74Z"/>
+<path fill="#becfd6" d="M162 102 L198 74 L198 164 L162 192Z"/>
+</g>
+<g class="turn-edge edge-5" data-cm="5" data-axis="0">
+<path class="turn-stem" d="M87 102 L87 57"/>
+<path class="turn-line" d="M162 102 L12 102"/>
+<circle class="turn-mark" cx="87" cy="102" r="9"/>
+<text x="74" y="46"><tspan class="axis-name">الطول </tspan>٥ سم</text></g><g class="turn-edge edge-2" data-cm="2" data-axis="1">
+<path class="turn-stem" d="M180 88 L215 57"/>
+<path class="turn-line" d="M162 102 L198 74"/>
+<path class="turn-mark" d="M180 77l11 19h-22Z"/>
+<text x="225" y="46"><tspan class="axis-name">العرض </tspan>٢ سم</text></g><g class="turn-edge edge-3" data-cm="3" data-axis="2">
+<path class="turn-stem" d="M162 147 L205 147"/>
+<path class="turn-line" d="M162 102 L162 192"/>
+<rect class="turn-mark" x="153" y="138" width="18" height="18" rx="1"/>
+<text class="axis-name" x="246" y="143">الارتفاع</text><text x="246" y="166">٣ سم</text></g>
+<circle cx="162" cy="102" r="5.2" fill="#172d3b" stroke="white" stroke-width="2"/>
+</svg></figure>
+<figure class="turn-figure" data-pose="2">
+<figcaption>الوضعية ٢</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" class="turn-plot" viewBox="0 0 300 262" role="img" aria-label="الطول ٣ سم وعلامته المربّع، العرض ٢ سم وعلامته المثلث، الارتفاع ٥ سم وعلامته الدائرة." direction="rtl">
+<g stroke="#7b9198" stroke-width="2" stroke-linejoin="round">
+<path fill="#dfeaec" d="M39 46 L129 46 L129 196 L39 196Z"/>
+<path fill="#f7fbfb" d="M39 46 L129 46 L165 18 L75 18Z"/>
+<path fill="#becfd6" d="M129 46 L165 18 L165 168 L129 196Z"/>
+</g>
+<g class="turn-edge edge-3" data-cm="3" data-axis="0">
+<path class="turn-stem" d="M84 196 L84 214"/>
+<path class="turn-line" d="M129 196 L39 196"/>
+<rect class="turn-mark" x="75" y="187" width="18" height="18" rx="1"/>
+<text x="69" y="237"><tspan class="axis-name">الطول </tspan>٣ سم</text></g><g class="turn-edge edge-2" data-cm="2" data-axis="1">
+<path class="turn-stem" d="M147 182 L215 214"/>
+<path class="turn-line" d="M129 196 L165 168"/>
+<path class="turn-mark" d="M147 171l11 19h-22Z"/>
+<text x="225" y="237"><tspan class="axis-name">العرض </tspan>٢ سم</text></g><g class="turn-edge edge-5" data-cm="5" data-axis="2">
+<path class="turn-stem" d="M129 121 L172 121"/>
+<path class="turn-line" d="M129 196 L129 46"/>
+<circle class="turn-mark" cx="129" cy="121" r="9"/>
+<text class="axis-name" x="213" y="117">الارتفاع</text><text x="213" y="140">٥ سم</text></g>
+<circle cx="129" cy="196" r="5.2" fill="#172d3b" stroke="white" stroke-width="2"/>
+</svg></figure>
+<figure class="turn-figure" data-pose="3">
+<figcaption>الوضعية ٣</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" class="turn-plot" viewBox="0 0 300 262" role="img" aria-label="الطول ٥ سم وعلامته الدائرة، العرض ٣ سم وعلامته المربّع، الارتفاع ٢ سم وعلامته المثلث." direction="rtl">
+<g stroke="#7b9198" stroke-width="2" stroke-linejoin="round">
+<path fill="#dfeaec" d="M9 91 L159 91 L159 151 L9 151Z"/>
+<path fill="#f7fbfb" d="M9 91 L159 91 L213 49 L63 49Z"/>
+<path fill="#becfd6" d="M159 91 L213 49 L213 109 L159 151Z"/>
+</g>
+<g class="turn-edge edge-5" data-cm="5" data-axis="0">
+<path class="turn-stem" d="M84 151 L84 188"/>
+<path class="turn-line" d="M159 151 L9 151"/>
+<circle class="turn-mark" cx="84" cy="151" r="9"/>
+<text x="74" y="211"><tspan class="axis-name">الطول </tspan>٥ سم</text></g><g class="turn-edge edge-3" data-cm="3" data-axis="1">
+<path class="turn-stem" d="M186 130 L215 188"/>
+<path class="turn-line" d="M159 151 L213 109"/>
+<rect class="turn-mark" x="177" y="121" width="18" height="18" rx="1"/>
+<text x="225" y="211"><tspan class="axis-name">العرض </tspan>٣ سم</text></g><g class="turn-edge edge-2" data-cm="2" data-axis="2">
+<path class="turn-stem" d="M159 121 L214 78"/>
+<path class="turn-line" d="M159 151 L159 91"/>
+<path class="turn-mark" d="M159 110l11 19h-22Z"/>
+<text class="axis-name" x="255" y="74">الارتفاع</text><text x="255" y="97">٢ سم</text></g>
+<circle cx="159" cy="151" r="5.2" fill="#172d3b" stroke="white" stroke-width="2"/>
+</svg></figure>
+</div>
+<p class="turn-message" role="status" hidden></p>
+<table class="orient" aria-label="أبعاد الصندوق وحجمه في كلّ وضعية"><thead><tr><th scope="col">الوضعية</th><th scope="col"><svg viewBox="0 0 32 24" aria-hidden="true" class="turn-dir"><path d="M3 12H29 M9 6L3 12L9 18 M23 6L29 12L23 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>الطول <span>(سم)</span></th><th scope="col"><svg viewBox="0 0 32 24" aria-hidden="true" class="turn-dir"><path d="M6 20L26 4 M6 12V20H14 M18 4H26V12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>العرض <span>(سم)</span></th><th scope="col"><svg viewBox="0 0 32 24" aria-hidden="true" class="turn-dir"><path d="M16 2V22 M10 8L16 2L22 8 M10 16L16 22L22 16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>الارتفاع <span>(سم)</span></th><th scope="col">الحجم <span>(سم³)</span></th></tr></thead><tbody><tr><th scope="row">١</th><td><label class="field cell"><span>الطول في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="5" aria-label="الطول في الوضعية ١"></label></td><td><label class="field cell"><span>العرض في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="العرض في الوضعية ١"></label></td><td><label class="field cell"><span>الارتفاع في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="3" aria-label="الارتفاع في الوضعية ١"></label></td><td><label class="field cell"><span>الحجم في الوضعية ١</span><input type="text" inputmode="numeric" autocomplete="off" data-value="30" aria-label="الحجم في الوضعية ١"></label></td></tr><tr><th scope="row">٢</th><td><label class="field cell"><span>الطول في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="3" aria-label="الطول في الوضعية ٢"></label></td><td><label class="field cell"><span>العرض في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="العرض في الوضعية ٢"></label></td><td><label class="field cell"><span>الارتفاع في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="5" aria-label="الارتفاع في الوضعية ٢"></label></td><td><label class="field cell"><span>الحجم في الوضعية ٢</span><input type="text" inputmode="numeric" autocomplete="off" data-value="30" aria-label="الحجم في الوضعية ٢"></label></td></tr><tr><th scope="row">٣</th><td><label class="field cell"><span>الطول في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="5" aria-label="الطول في الوضعية ٣"></label></td><td><label class="field cell"><span>العرض في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="3" aria-label="العرض في الوضعية ٣"></label></td><td><label class="field cell"><span>الارتفاع في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="الارتفاع في الوضعية ٣"></label></td><td><label class="field cell"><span>الحجم في الوضعية ٣</span><input type="text" inputmode="numeric" autocomplete="off" data-value="30" aria-label="الحجم في الوضعية ٣"></label></td></tr></tbody></table></section><section class="task"><h3>أفسّر ما بقي ثابتًا</h3><label class="field"><span>في أيّ وضعية صار الحرف المميّز بدائرة (٥ سم) ارتفاعًا؟</span><input type="text" inputmode="numeric" autocomplete="off" data-value="2" aria-label="في أيّ وضعية صار الحرف المميّز بدائرة (٥ سم) ارتفاعًا؟"></label><label class="explain"><span>قالت زميلتي إن الصندوق الأعلى في الرسم يسع مكعبات أكثر. كيف تقنعها برأيك؟ استعمل الأبعاد أو المكعبات في تفسيرك.</span><textarea rows="2" aria-label="قالت زميلتي إن الصندوق الأعلى في الرسم يسع مكعبات أكثر. كيف تقنعها برأيك؟ استعمل الأبعاد أو المكعبات في تفسيرك."></textarea></label></section>
+ <div class="checkbar"><button class="check solid" type="button">تحقّق من إجاباتي</button><button type="button" class="hintbtn textbtn" aria-expanded="false">تلميح</button></div><p class="hint" hidden>ابحث عن الدائرة على الحرف الذي طوله ٥ سم. متى تراه رأسيًّا؟ قارن الأعداد التي ضربتها في كلّ صفّ، ثم فسّر ما تغيّر وما بقي ثابتًا.</p><p class="feedback" role="status"></p>
  <footer class="paper-foot printonly"><span>حزمة الحجوم · ثبات الحجم</span><span>٥ / ٥</span></footer></article><nav class="pager" aria-label="التنقّل بين الأوراق"><a id="prev" href="#sheet-1">→ الورقة السابقة</a><a id="next" href="#sheet-2">الورقة التالية ←</a></nav></div></section><details class="teacher" id="teacher"><summary>دليل المعلّم وتوزيع الأوراق</summary><div class="teacherbody">
 <p>يعالج الترتيب موضع التداخل بين العدّ واستنتاج القانون. في الورقة الثانية يقبل المعلّم العدّ أو الجمع أو الضرب داخل الطبقة. في الثالثة يطلب من الطالب تفسير ما يمثّله كل عامل في قانون متوازي المستطيلات.</p>
 <table><thead><tr><th>الورقة</th><th>ما أُخذ من الأوراق السابقة</th><th>مؤشّر الفهم</th></tr></thead><tbody>
@@ -110,7 +302,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid
 <li>المنتظم: ٦ + ٦ = ١٢ سم³. المدرّج: ١٦ + ٩ + ٤ + ١ = ٣٠ سم³. يصحّ تكرار عدد مكعبات الطبقة الأولى في المنتظم لأن الطبقات متطابقة.</li>
 <li>٥ مكعبات في الصفّ، وصفّان في الطبقة، و٣ طبقات. الحجم ٣٠ سم³. في المثال الثاني مساحة القاعدة ١٢ سم² والحجم ٢٤ سم³.</li>
 <li>١٦ مكعبًا في الطبقة، و٤ طبقات، والحجم ٦٤ سم³. حجم المكعب = طول الحرف × طول الحرف × طول الحرف. للمكعب الآخر مساحة الوجه ٩ سم² والحجم ٢٧ سم³.</li>
-<li>الأبعاد بالترتيب (الطول، العرض، الارتفاع) هي (٥، ٢، ٣)، ثم (٣، ٢، ٥)، ثم (٥، ٣، ٢). الحرف الأزرق رأسيّ في الوضعية الثانية. الحجم ٣٠ سم³ في كلّ وضعية لأن تدوير الصندوق لا يضيف مكعبات ولا يزيلها.</li></ol></div></details></div></main><footer class="sitefoot"><div class="wrap">الكلية الإبراهيمية – القدس <span>مختبر تطبيقات الرياضيات</span></div></footer><script>
+<li>الأبعاد بالترتيب (الطول، العرض، الارتفاع) هي (٥، ٢، ٣)، ثم (٣، ٢، ٥)، ثم (٥، ٣، ٢). الحرف المميّز بدائرة (٥ سم) رأسيّ في الوضعية الثانية. الحجم ٣٠ سم³ في كلّ وضعية لأن تدوير الصندوق لا يضيف مكعبات ولا يزيلها.</li></ol></div></details></div></main><footer class="sitefoot"><div class="wrap">الكلية الإبراهيمية – القدس <span>مختبر تطبيقات الرياضيات</span></div></footer><script>
 const sheets = [...document.querySelectorAll('.sheet')];
 const links = [...document.querySelectorAll('.stage-link')];
 const teacher = document.querySelector('#teacher');
@@ -175,6 +367,174 @@ for (const sheet of sheets) {
     button.textContent = hint.hidden ? 'تلميح' : 'إخفاء التلميح';
   });
 }
+// Only the three marked edges move with the box. Their measurements and symbols stay paired.
+{
+  const lab = document.querySelector('.turn-lab');
+  const plots = [...lab.querySelectorAll('.turn-figure')];
+  const switches = [...lab.querySelectorAll('[data-show-pose]')];
+  const filters = [...lab.querySelectorAll('[data-track]')];
+  const cells = [...lab.querySelectorAll('tbody input')];
+  const note = lab.querySelector('.turn-message');
+  const names = lab.querySelector('#turn-names');
+  const roles = ['أفقيّ في الأمام','ممتدّ إلى الخلف','رأسيّ'];
+  const digits = ['١','٢','٣'];
+  function setPose(pose){
+    lab.dataset.activePose = pose;
+    for (const button of switches) button.setAttribute('aria-pressed', String(button.dataset.showPose === pose));
+  }
+  function paint(focused = null){
+    const chosen = lab.dataset.tracking;
+    for (const [i,plot] of plots.entries()){
+      const local = focused && focused.row === i;
+      plot.classList.toggle('in-use', Boolean(local));
+      for (const line of plot.querySelectorAll('[data-cm]')){
+        const highlight = local ? focused.axis === +line.dataset.axis : chosen === line.dataset.cm;
+        const isolate = local ? focused.axis < 3 : chosen !== 'all';
+        line.classList.toggle('emphasized', highlight);
+        line.classList.toggle('muted', isolate && !highlight);
+      }
+    }
+  }
+  function selectLength(cm){
+    stopAll();
+    lab.dataset.tracking = cm;
+    for(const filter of filters) filter.setAttribute('aria-pressed',String(filter.dataset.track === cm));
+    note.hidden = cm === 'all';
+    if(!note.hidden){
+      const description = plots.map((plot,i) => {
+        const line = plot.querySelector('[data-cm="'+cm+'"]');
+        return 'في '+digits[i]+' '+roles[+line.dataset.axis];
+      });
+      note.style.setProperty('--track-color','var(--edge'+cm+')');
+      note.textContent = 'حرف '+({'5':'الدائرة','2':'المثلث','3':'المربّع'})[cm]+' '+description.join('، و')+'.';
+    }
+    paint();
+  }
+  // Rotate the same box about its centre. Bits 1, 2 and 4 encode x, depth and height.
+  // Corner 5 is the marked junction, and its three incident edges lead to 4, 7 and 1.
+  const watch = lab.querySelector('#turn-watch');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const origins = [[105,133],[102,107],[111,100]];
+  const corners = Array.from({length:8}, (_,i)=>[i&1?75:-75,i&2?30:-30,i&4?45:-45]);
+  const planes = [[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6],[0,1,3,2],[4,5,7,6]];
+  const tones = [[190,207,214],[223,234,236],[247,251,251]];
+  const running = new Map();
+  function stopTurn(plot){
+    const state=running.get(plot);
+    if(!state)return;
+    cancelAnimationFrame(state.frame);
+    state.layer.remove();
+    plot.classList.remove('turn-running');
+    running.delete(plot);
+  }
+  function stopAll(){ plots.forEach(stopTurn); }
+  function rotatePlot(plot,from,to){
+    if(reduced.matches || from===to)return;
+    const svg=plot.querySelector('svg');
+    const elem=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+    const layer=elem('g');
+    layer.setAttribute('aria-hidden','true');
+    const faces=planes.map(()=>{
+      const face=elem('polygon');
+      face.setAttribute('stroke','#7b9198');
+      face.setAttribute('stroke-width',2);
+      face.setAttribute('stroke-linejoin','round');
+      layer.append(face);
+      return face;
+    });
+    const lines=[[5,4],[2,7],[3,1]].map(([cm,end])=>{
+      const path=svg.querySelector('[data-cm="'+cm+'"] .turn-line').cloneNode(false);
+      const source=svg.querySelector('[data-cm="'+cm+'"] .turn-mark');
+      const symbol=source.cloneNode(false);
+      const group=elem('g');
+      const tone=lab.dataset.tracking;
+      group.setAttribute('class','turn-edge edge-'+cm+(tone==='all'?'':tone===String(cm)?' emphasized':' muted'));
+      group.append(path,symbol);
+      layer.append(group);
+      return {path,symbol,end,origin:source.getBBox()};
+    });
+    const dot=svg.querySelector(':scope > circle').cloneNode(false);
+    layer.append(dot);
+    svg.append(layer);plot.classList.add('turn-running');
+    const state={frame:0,layer};
+    running.set(plot,state);
+    const start=performance.now(), viaFirst=from!==0 && to!==0;
+    function tick(time){
+      const elapsed=Math.max(0,time-start);
+      const second=viaFirst && elapsed>=820;
+      const origin=second?0:from,destination=viaFirst&&!second?0:to;
+      const t=Math.min(1,(elapsed-(second?820:0))/(viaFirst?820:1100));
+      const s=t*t*(3-2*t);
+      const pose=destination||origin,angle=(destination?s:1-s)*Math.PI/2;
+      const c=Math.cos(angle),a=Math.sin(angle);
+      const rotate=([x,y,z])=>pose===1 ? [c*x+a*z,y,c*z-a*x] : [x,c*y-a*z,a*y+c*z];
+      const [cx,cy]=origins[origin].map((n,i)=>n+(origins[destination][i]-n)*s+(i===0?14*Math.sin(s*Math.PI):0));
+      const pts=corners.map(rotate).map(([x,y,z])=>[cx+x+.6*y,cy-z-(14/30)*y]);
+      const axes=[[1,0,0],[0,1,0],[0,0,1]].map(rotate);
+      faces.forEach((face,i)=>{
+        const normal=axes[Math.floor(i/2)];
+        const [x,y,z]=normal;
+        const front=(i%2?1:-1)*(.6*x-y+(14/30)*z);
+        face.style.display=front>0.00001?'':'none';
+        if(front<=0.00001)return;
+        const fill=[0,1,2].map(j=>Math.round(normal.reduce((sum,n,k)=>sum+n*n*tones[k][j],0)));
+        face.setAttribute('fill','rgb('+fill.join(',')+')');
+        face.setAttribute('points',planes[i].map(k=>pts[k].join(',')).join(' '));
+      });
+      const [x,y]=pts[5];
+      for(const {path,symbol,end,origin} of lines){
+        const [ex,ey]=pts[end];
+        path.setAttribute('d','M'+x+' '+y+' L'+ex+' '+ey);
+        const dx=(x+ex)/2-origin.x-origin.width/2;
+        const dy=(y+ey)/2-origin.y-origin.height/2;
+        symbol.setAttribute('transform','translate('+dx+' '+dy+')');
+      }
+      dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+      if(t<1||(viaFirst&&!second))state.frame=requestAnimationFrame(tick);else stopTurn(plot);
+    }
+    tick(start);
+  }
+  watch.addEventListener('click',()=>{
+    stopAll();
+    const single=switches[0].getClientRects().length>0;
+    if(!single){rotatePlot(plots[1],0,1);rotatePlot(plots[2],0,2);}
+    else{
+      const target=Math.max(1,Number(lab.dataset.activePose)-1);
+      setPose(String(target+1));rotatePlot(plots[target],0,target);
+    }
+  });
+  reduced.addEventListener('change',stopAll);
+  window.addEventListener('hashchange',stopAll);
+
+  for(const tab of switches) tab.addEventListener('click',()=>{
+    stopAll();
+    const target=Number(tab.dataset.showPose)-1;
+    const from=Number(lab.dataset.activePose)-1;
+    setPose(tab.dataset.showPose);
+    if(from!==target)rotatePlot(plots[target],from,target);
+  });
+  for(const button of filters) button.addEventListener('click',()=>selectLength(button.dataset.track));
+  lab.querySelector('.turn-gallery').addEventListener('click', e=>{
+    const line = e.target.closest('[data-cm]');
+    if(line)selectLength(lab.dataset.tracking===line.dataset.cm?'all':line.dataset.cm);
+  });
+  names.addEventListener('click', ()=>{
+    stopAll();
+    const off = lab.classList.toggle('hide-axes');
+    names.textContent = off ? 'إظهار أسماء الأبعاد' : 'إخفاء أسماء الأبعاد';
+    names.setAttribute('aria-pressed',String(off));
+  });
+  cells.forEach((field,k)=>{
+    field.addEventListener('focus',()=>{
+      stopAll();
+      const row = Math.floor(k/4);
+      setPose(String(row+1));
+      paint({row,axis:k%4});
+    });
+    field.addEventListener('blur',()=>paint());
+  });
+}
+
 window.addEventListener('hashchange', activate);
 activate();
 
