@@ -69,6 +69,15 @@ main{padding:28px 0 48px;min-height:calc(100vh - 175px)}
 .more{display:inline-flex;color:var(--main);font-size:.96rem;white-space:nowrap;min-height:33px}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 .rows{overflow:hidden}.row+.row{border-top:1px solid var(--line)}
+.lessonList{max-height:60vh;max-height:clamp(20rem,100dvh - 28rem,44rem);overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:var(--main) var(--pale)}
+.lessonList .rowbtn:focus-visible{outline-offset:-4px}
+@supports selector(::-webkit-scrollbar){
+ .lessonList{scrollbar-color:auto}
+ .lessonList::-webkit-scrollbar{width:16px}
+ .lessonList::-webkit-scrollbar-track{background:var(--pale);border-radius:12px;margin-block:10px}
+ .lessonList::-webkit-scrollbar-thumb{background:var(--main);border:3px solid var(--pale);border-radius:12px}
+ .lessonList::-webkit-scrollbar-thumb:hover{background:var(--deep)}
+}
 .rowbtn{width:100%;text-align:right;gap:16px;padding:18px 21px;min-height:95px}
 .rowbtn>.icon{color:#839399}.rowtext,.fill,.spacer,.field{min-width:0;flex:1}
 .rowtext strong{display:block;font-size:1.12rem;font-weight:690;line-height:1.55}
@@ -338,8 +347,18 @@ const match=(s,q)=>norm(q).split(' ').every(x=>norm(s).includes(x));
 function field(placeholder){return '<label class="field">'+ico('search',19)+'<input type="search" id="filter" placeholder="'+placeholder+'" aria-label="'+placeholder+'"></label>'}
 function chooser(opts){return '<div class="filters">'+opts.map(o=>act('filter:'+o,o,'pill '+(flt[tab]===o?'selected':''))).join('')+'</div>'}
 function render(){
- tab=location.hash.slice(1).split('/')[0];if(!Object.hasOwn(nav,tab))tab='home';
- if(reader.open)reader.close();if(finder.open)finder.close();textval='';flt2='';flt[tab]='الكل';
+ const [section,stream]=location.hash.slice(1).split('/');
+ if(reader.open)reader.close();if(finder.open)finder.close();
+ // Keep the list, its scroll position and its filter while navigating lesson details.
+ if(tab!=='lessons'||section!==tab)renderPage(section);
+ if(tab==='lessons'&&stream){
+  const chosen=less.find(l=>l.parts.some(p=>String(p.stream)===stream));
+  if(chosen)show('lesson',chosen.id)
+ }
+}
+function renderPage(section){
+ tab=Object.hasOwn(nav,section)?section:'home';
+ textval='';flt2='';flt[tab]='الكل';
  $('#nav').querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+tab));$('#saved').classList.toggle('on',tab==='saved');document.title=nav[tab]+' | '+D.name+' • '+D.code;
  if(tab==='home')home();
  else{
@@ -356,17 +375,16 @@ function render(){
  if($('#subject'))$('#subject').onchange=e=>{flt2=e.target.value;list()};
  }
  window.scrollTo(0,0);main.focus({preventScroll:true});
- if(tab==='lessons'){
-  const stream=location.hash.split('/')[1],chosen=less.find(l=>l.parts.some(p=>String(p.stream)===stream));
-  if(chosen)show('lesson',chosen.id)
- }
 }
 const blank=t=>'<div class="empty box">'+ico('book',28)+'<h3>'+t+'</h3></div>';
 const qwords=q=>[q.s1?'ورقة التمارين الأولى الورقة الأولى':'',q.label,q.num,q.kind,q.src,q.prompt,q.cue,q.eq,q.ans,q.note,...q.rules.map(k=>rs[k].name),...q.lessons.map(k=>sub(L(k)))].join(' ');
 const qsort=()=>ode?qs:[...qs].sort((a,b)=>((b.lessons.at(-1)==='05'?3:b.lessons.length?2:1)-(a.lessons.at(-1)==='05'?3:a.lessons.length?2:1)));
 function list(){
- let f=flt[tab],html='',n=0,all=f==='الكل',c='cards';
- if(tab==='lessons'){c='rows';html=[...less].reverse().filter(l=>all||(f==='مفرّغ'?l.times.length:f==='تسجيل فقط'?!l.files.length:!l.times.length&&l.files.length)).map(lessonRow).join('')}
+ let f=flt[tab],html='',n=0,all=f==='الكل',group='<div class="cards">';
+ if(tab==='lessons'){
+  group='<div class="rows lessonList" role="region" aria-label="قائمة اللقاءات" tabindex="0">';
+  html=[...less].reverse().filter(l=>all||(f==='مفرّغ'?l.times.length:f==='تسجيل فقط'?!l.files.length:!l.times.length&&l.files.length)).map(lessonRow).join('')
+ }
  if(tab==='rules')html=Object.keys(rs).filter(k=>match(Object.values(rs[k]).join(' '),textval)).map(ruleCard).join('');
  if(tab==='files')html=fs.filter(x=>(all||x.cat===f)&&match(x.title+' '+x.desc+' '+x.cat,textval)).map(fileCard).join('');
  if(tab==='questions'){let v=(f==='الورقة الأولى'?sheetItems():qsort()).filter(q=>(all||f==='الورقة الأولى'||q.kind===f||f==='لم أحلّه'&&!state.done.includes(q.id))&&(!flt2||q.rules.includes(flt2))&&match(qwords(q),textval));n=v.length;html=v.map(qCard).join('')}
@@ -376,7 +394,7 @@ function list(){
   html=qs.filter(q=>marks.includes('q-'+q.id)||f!=='محفوظ'&&state.done.includes(q.id)).map(qCard).join('')+fs.filter(f=>marks.includes('f-'+f.id)).map(fileCard).join('')+Object.keys(rs).filter(k=>marks.includes('r-'+k)).map(ruleCard).join('');
   const a=less.filter(l=>marks.includes('l-'+l.id));if(a.length)html+='<div class="rows wide">'+a.map(lessonRow).join('')+'</div>';
  }
- $('#results').innerHTML=html?(n?'<div class="resultnum">عدد النتائج '+ar(n)+'</div>':'')+'<div class="'+c+'">'+html+'</div>':blank(tab==='saved'?'اضغط علامة الحفظ بجانب أي مادة للعودة إليها هنا.':'لم نجد نتيجة مطابقة. جرّب عبارة أقصر أو غيّر التصفية.')
+ $('#results').innerHTML=html?(n?'<div class="resultnum">عدد النتائج '+ar(n)+'</div>':'')+group+html+'</div>':blank(tab==='saved'?'اضغط علامة الحفظ بجانب أي مادة للعودة إليها هنا.':'لم نجد نتيجة مطابقة. جرّب عبارة أقصر أو غيّر التصفية.')
 }
 
 let historyStack=[];
